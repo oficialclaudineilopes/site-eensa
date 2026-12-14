@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- 
+  ARQUIVO: ensinointegraleensa.html 
+  LOCAL: Raiz do site (www.eensa.com.br/ensinointegraleensa.html)
+  MODIFICADO EM: 14 de Dezembro de 2026, às 11:30
+  
+  LOG DE EVOLUÇÃO DO PROJETO:
+  - [14/12/2026 11:30] Consolidação final da página institucional: adicionado favicon (logo-eensa.png), incluído o modelo pedagógico de Salas Ambiente (deslocamento dos estudantes conforme cronograma), inserida a tabela objetiva da Matriz Curricular Semanal (6º ao 9º Ano - 45 aulas/semana) com destaque para as disciplinas de laboratório (@) e Programação (TI)/Robótica.
+  - [26/11/2026 12:01] Esclarecido na linha do tempo e na descrição da rotina que as disciplinas da Base Comum, Parte Diversificada e laboratórios de informática são distribuídas de forma intercalada ao longo de todo o dia (manhã e tarde).
+  - [26/11/2026 11:58] Inserida a grade curricular oficial completa da EENSA (BNCC e Parte Diversificada), destacando os 4 laboratórios de informática, as disciplinas integradas às plataformas digitais (@) e o ensino de Programação (TI) e Robótica.
+  - [26/11/2026 11:54] Atualizados os horários oficiais da rotina escolar e das 5 refeições diárias (07h15 entrada/café, 09h55 intervalo, 11h50 almoço, 14h35 lanche da tarde e 16h30 saída/frutas e bolachas) nos cards, linha do tempo e FAQ.
+  - [26/11/2026 11:52] Expansão do conteúdo pedagógico (inclusão dos 4 Pilares da Educação, Tutoria, Clubes Juvenis, Linha do Tempo da Rotina Escolar e ampliação do FAQ para 8 perguntas essenciais das famílias).
+  - [26/11/2026 11:51] Criação da página institucional detalhando a proposta pedagógica do Ensino Fundamental - Anos Finais em Tempo Integral (diretrizes SEED-PR) voltada para pais, responsáveis e futuros estudantes da EENSA.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensino em Tempo Integral - EENSA</title>
+  <link rel="icon" type="image/png" href="logo-eensa.png">
+
+  <style>
+    :root {
+      --verde: #183d38;
+      --verde-claro: #e8eee6;
+      --creme: #f5f3ec;
+      --terracota: #b65737;
+      --salmao: #e6a781;
+      --texto: #53635e;
+      --branco: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--verde);
+      background: var(--creme);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    /* CABEÇALHO PADRÃO */
+    header {
+      background: var(--creme);
+      padding: 20px 0;
+      border-bottom: 1px solid #e1e1d8;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      max-width: 520px;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+    }
+
+    .btn-voltar {
+      background: var(--verde);
+      color: var(--branco);
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-voltar:hover {
+      background: var(--terracota);
+    }
+
+    /* CAPA DA PÁGINA */
+    .page-hero {
+      padding: 75px 0;
+      background: var(--creme);
+      border-bottom: 1px solid #e1e1d8;
+    }
+
+    .eyebrow {
+      color: var(--terracota);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      max-width: 850px;
+    }
+
+    .lead {
+      color: var(--texto);
+      font-size: 1.15rem;
+      max-width: 800px;
+      margin-bottom: 30px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      background: var(--verde-claro);
+      color: var(--verde);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid #d3e0d8;
+    }
+
+    /* SEÇÕES GERAIS */
+    section {
+      padding: 75px 0;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      color: var(--texto);
+      font-size: 1.08rem;
+      max-width: 820px;
+      margin-bottom: 40px;
+    }
+
+    /* SEÇÃO 1: MATRIZ PEDAGÓGICA E GRADE COMPLETA */
+    .matriz-section {
+      background: var(--branco);
+    }
+
+    .matriz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .matriz-box {
+      background: var(--creme);
+      padding: 32px;
+      border-radius: 6px;
+      border-left: 5px solid var(--verde);
+    }
+
+    .matriz-box.destaque {
+      border-left-color: var(--terracota);
+    }
+
+    .matriz-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .matriz-box p {
+      color: var(--texto);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .lista-disciplinas {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lista-disciplinas li {
+      background: var(--branco);
+      color: var(--verde);
+      border: 1px solid #d8d8ce;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* DESTAQUE INFRAESTRUTURA: 4 LABORATÓRIOS E SALAS AMBIENTE */
+    .infra-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+
+    .lab-banner {
+      background: var(--verde);
+      color: var(--branco);
+      padding: 36px;
+      border-radius: 6px;
+    }
+
+    .lab-banner .eyebrow {
+      color: var(--salmao);
+      margin-bottom: 8px;
+    }
+
+    .lab-banner h3 {
+      font-size: 1.48rem;
+      margin-bottom: 14px;
+    }
+
+    .lab-banner p {
+      color: #d3e0d8;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .lab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lab-tag {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--salmao);
+      color: var(--branco);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .salas-ambiente-box {
+      background: var(--creme);
+      border: 2px solid var(--terracota);
+      padding: 34px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .salas-ambiente-box h3 {
+      font-size: 1.42rem;
+      color: var(--verde);
+      margin-bottom: 12px;
+    }
+
+    .salas-ambiente-box p {
+      color: var(--texto);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .salas-destaque-nota {
+      background: var(--branco);
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--verde);
+      border-left: 4px solid var(--terracota);
+    }
+
+    /* TABELA DA MATRIZ CURRICULAR SEMANAL */
+    .tabela-wrapper {
+      background: var(--creme);
+      padding: 32px;
+      border-radius: 6px;
+      border: 1px solid #e1e1d8;
+      margin-bottom: 45px;
+    }
+
+    .tabela-wrapper h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: var(--verde);
+    }
+
+    .tabela-desc {
+      color: var(--texto);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table.matriz-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--branco);
+      font-size: 0.92rem;
+      min-width: 680px;
+    }
+
+    table.matriz-table th {
+      background: var(--verde);
+      color: var(--branco);
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    table.matriz-table th:first-child {
+      text-align: left;
+    }
+
+    table.matriz-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e6e6de;
+      text-align: center;
+      color: var(--texto);
+    }
+
+    table.matriz-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--verde);
+    }
+
+    table.matriz-table tr:nth-child(even) {
+      background: #faf9f5;
+    }
+
+    table.matriz-table tr.subgrupo td {
+      background: var(--verde-claro);
+      color: var(--verde);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      text-align: left;
+    }
+
+    table.matriz-table tr.total-row td {
+      background: var(--verde);
+      color: var(--branco);
+      font-weight: 700;
+      border-bottom: none;
+    }
+
+    .badge-lab {
+      display: inline-block;
+      background: var(--terracota);
+      color: var(--branco);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .tabela-legenda {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--texto);
+    }
+
+    /* CARDS DOS COMPONENTES DA PARTE DIVERSIFICADA */
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pilar-card {
+      background: var(--branco);
+      border: 1px solid #e1e1d8;
+      padding: 28px;
+      border-radius: 6px;
+      transition: 0.2s ease;
+    }
+
+    .pilar-card:hover {
+      border-color: var(--terracota);
+      transform: translateY(-2px);
+    }
+
+    .pilar-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--terracota);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .pilar-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--verde);
+    }
+
+    .pilar-card p {
+      color: var(--texto);
+      font-size: 0.95rem;
+    }
+
+    /* SEÇÃO 2: OS 4 PILARES DA FORMAÇÃO INTEGRAL */
+    .fundamentos-section {
+      background: var(--creme);
+      border-top: 1px solid #e1e1d8;
+      border-bottom: 1px solid #e1e1d8;
+    }
+
+    .quatro-pilares {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .fp-box {
+      background: var(--branco);
+      padding: 24px;
+      border-radius: 6px;
+      border-top: 4px solid var(--verde);
+    }
+
+    .fp-box:nth-child(even) {
+      border-top-color: var(--terracota);
+    }
+
+    .fp-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--verde);
+    }
+
+    .fp-box p {
+      color: var(--texto);
+      font-size: 0.94rem;
+    }
+
+    /* SEÇÃO 3: ROTINA E ACOLHIMENTO */
+    .rotina-section {
+      background: var(--verde-claro);
+    }
+
+    .rotina-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+
+    .rotina-item {
+      background: var(--branco);
+      padding: 28px;
+      border-radius: 6px;
+      border: 1px solid #d3e0d8;
+    }
+
+    .rotina-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--verde);
+    }
+
+    .rotina-item p {
+      color: var(--texto);
+      font-size: 0.96rem;
+    }
+
+    /* LINHA DO TEMPO DO DIA ESCOLAR E REFEIÇÕES */
+    .timeline-box {
+      background: var(--branco);
+      padding: 34px;
+      border-radius: 6px;
+      border: 1px solid #d3e0d8;
+    }
+
+    .timeline-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--verde);
+    }
+
+    .timeline-sub {
+      color: var(--texto);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding-left: 14px;
+      border-left: 3px solid var(--terracota);
+    }
+
+    .step strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--terracota);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .step span {
+      display: block;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--verde);
+    }
+
+    .step p {
+      color: var(--texto);
+      font-size: 0.9rem;
+    }
+
+    /* SEÇÃO 4: PERGUNTAS FREQUENTES (FAQ) */
+    .faq-section {
+      background: var(--branco);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .faq-item {
+      background: var(--creme);
+      padding: 26px 28px;
+      border-radius: 6px;
+      border: 1px solid #e1e1d8;
+    }
+
+    .faq-item h3 {
+      font-size: 1.1rem;
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .faq-item p {
+      color: var(--texto);
+      font-size: 0.96rem;
+    }
+
+    /* CHAMADA FINAL (CTA) */
+    .cta-section {
+      background: var(--verde);
+      color: var(--branco);
+      text-align: center;
+      padding: 75px 0;
+    }
+
+    .cta-section .eyebrow {
+      color: var(--salmao);
+    }
+
+    .cta-section h2 {
+      color: var(--branco);
+      max-width: 720px;
+      margin: 0 auto 18px auto;
+    }
+
+    .cta-section p {
+      color: #d3e0d8;
+      max-width: 660px;
+      margin: 0 auto 32px auto;
+      font-size: 1.08rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-principal {
+      background: var(--terracota);
+      color: var(--branco);
+      padding: 15px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-cta-principal:hover {
+      background: var(--salmao);
+      color: var(--verde);
+    }
+
+    .btn-cta-secundario {
+      background: transparent;
+      color: var(--branco);
+      border: 1px solid var(--salmao);
+      padding: 15px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-cta-secundario:hover {
+      background: var(--salmao);
+      color: var(--verde);
+    }
+
+    /* RODAPÉ */
+    footer {
+      background: #122e2a;
+      color: #d3e0d8;
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media (max-width: 980px) {
+      .infra-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pilares-grid,
+      .quatro-pilares {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .matriz-grid,
+      .pilares-grid,
+      .quatro-pilares,
+      .rotina-grid,
+      .timeline-steps,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="logo-eensa.png" alt="Brasão EENSA">
+        <span>ESCOLA ESTADUAL NOSSA SENHORA APARECIDA</span>
+      </a>
+      <a href="index.html" class="btn-voltar">← Voltar ao Início</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">PROPOSTA PEDAGÓGICA · SEED-PR</div>
+        <h1>Ensino Fundamental em Tempo Integral: formação completa para o futuro.</h1>
+        <p class="lead">
+          Na Escola Estadual Nossa Senhora Aparecida (EENSA), o Tempo Integral segue as diretrizes da Secretaria de Estado da Educação do Paraná (SEED-PR) para ir muito além da ampliação da carga horária: oferecemos uma educação que desenvolve o estudante por inteiro — nos aspectos intelectual, social, emocional, tecnológico e cultural.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">📚 6º ao 9º Ano (Anos Finais)</span>
+          <span class="badge">⏰ Das 07h15 às 16h30</span>
+          <span class="badge">🚪 Modelo de Salas Ambiente</span>
+          <span class="badge">💻 4 Laboratórios de Informática</span>
+          <span class="badge">🤖 Programação (TI) e Robótica</span>
+          <span class="badge">🥗 5 Refeições Diárias Gratuitas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTRUTURA PEDAGÓGICA SEED-PR E MATRIZ COMPLETA -->
+    <section class="matriz-section">
+      <div class="container">
+        <div class="eyebrow">GRADE CURRICULAR OFICIAL EENSA</div>
+        <h2>Disciplinas da Base Comum e Parte Diversificada</h2>
+        <p class="section-intro">
+          Conheça todas as disciplinas que compõem o currículo dos nossos estudantes. A grade integra os conteúdos da Base Nacional Comum Curricular (BNCC), os componentes da Parte Diversificada e as aulas nos laboratórios de informática de forma equilibrada ao longo de todo o dia (manhã e tarde).
+        </p>
+
+        <div class="matriz-grid">
+          <div class="matriz-box">
+            <h3>1. Base Nacional Comum (BNCC)</h3>
+            <p>
+              Formação essencial que garante o domínio dos conteúdos fundamentais com tempo ampliado para aprofundamento em sala e nos laboratórios:
+            </p>
+            <ul class="lista-disciplinas">
+              <li>Língua Portuguesa</li>
+              <li>Matemática</li>
+              <li>Ciências</li>
+              <li>História</li>
+              <li>Geografia</li>
+              <li>Língua Inglesa</li>
+              <li>Arte</li>
+              <li>Educação Física</li>
+              <li>Ensino Religioso</li>
+            </ul>
+          </div>
+
+          <div class="matriz-box destaque">
+            <h3>2. Parte Diversificada (Diferencial Integral)</h3>
+            <p>
+              Componentes exclusivos da matriz integral paranaense que ampliam o repertório cultural, o raciocínio lógico e a recomposição da aprendizagem:
+            </p>
+            <ul class="lista-disciplinas">
+              <li>Projeto de Vida</li>
+              <li>Aulas Eletivas</li>
+              <li>Estudo Orientado</li>
+              <li>Pensamento Lógico e Cidadania Digital</li>
+              <li>Educação Digital, Programação e Robótica</li>
+              <li>Educação Financeira</li>
+              <li>Empreendedorismo</li>
+              <li>Práticas Experimentais</li>
+              <li>Redação e Leitura</li>
+              <li>Literatura, Arte e Movimento</li>
+              <li>Leitura e Recomposição em Língua Portuguesa</li>
+              <li>Recomposição da Aprendizagem em Matemática</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- DESTAQUE INFRAESTRUTURA: 4 LABORATÓRIOS E SALAS AMBIENTE -->
+        <div class="infra-grid">
+          <div class="lab-banner">
+            <div class="eyebrow">INFRAESTRUTURA E INOVAÇÃO DIGITAL</div>
+            <h3>4 Laboratórios de Informática e Ensino de Programação (TI)</h3>
+            <p>
+              Na EENSA, a teoria da sala de aula ganha vida na prática digital. Dispomos de <strong>4 laboratórios de informática completos</strong> onde os estudantes participam de atividades nas plataformas educacionais digitais (identificadas com <strong>@</strong> na matriz) e aprendem, na prática, programação (TI) e robótica com acompanhamento docente.
+            </p>
+            <div class="lab-tags">
+              <span class="lab-tag">🤖 Programação (TI) e Robótica</span>
+              <span class="lab-tag">💻 Pensamento Lógico Digital</span>
+              <span class="lab-tag">📖 Português e Redação Digital</span>
+              <span class="lab-tag">📐 Matemática Interativa</span>
+              <span class="lab-tag">🌎 Língua Inglesa Digital</span>
+              <span class="lab-tag">🎯 Estudo Orientado Digital</span>
+            </div>
+          </div>
+
+          <div class="salas-ambiente-box">
+            <div>
+              <div class="eyebrow">DINÂMICA DE AULAS</div>
+              <h3>Modelo de Salas Ambiente</h3>
+              <p>
+                Na EENSA, adotamos o sistema de <strong>Salas Ambiente</strong>: em vez de os professores trocarem de turma a cada horário, são os estudantes que se deslocam até a sala temática da disciplina que irão assistir.
+              </p>
+              <p>
+                Cada aluno recebe seu cronograma semanal e sabe exatamente em qual sala e com qual professor terá aula, desenvolvendo autonomia, responsabilidade e organização desde o 6º ano.
+              </p>
+            </div>
+            <div class="salas-destaque-nota">
+              ✓ Ambientes preparados com recursos específicos para cada disciplina e maior dinamismo entre as aulas.
+            </div>
+          </div>
+        </div>
+
+        <!-- TABELA SIMPLES E OBJETIVA DA MATRIZ CURRICULAR -->
+        <div class="tabela-wrapper">
+          <h3>Matriz Curricular Semanal (6º ao 9º Ano)</h3>
+          <p class="tabela-desc">
+            Distribuição semanal das <strong>45 aulas</strong> entre atividades em sala de aula e aulas práticas nos 4 laboratórios de informática (identificadas com <span class="badge-lab">Lab. @</span>):
+          </p>
+
+          <div class="table-scroll">
+            <table class="matriz-table">
+              <thead>
+                <tr>
+                  <th>Componente Curricular</th>
+                  <th>6º Ano</th>
+                  <th>7º Ano</th>
+                  <th>8º Ano</th>
+                  <th>9º Ano</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="subgrupo">
+                  <td colspan="5">Atividades nos Laboratórios de Informática (Plataformas Digitais e TI)</td>
+                </tr>
+                <tr>
+                  <td>Educação Digital, Programação e Robótica <span class="badge-lab">Lab. @</span></td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>Estudo Orientado Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Língua Inglesa Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Matemática Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Pensamento Lógico Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Língua Portuguesa Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>1</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Redação e Leitura Digital <span class="badge-lab">Lab. @</span></td>
+                  <td>—</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+
+                <tr class="subgrupo">
+                  <td colspan="5">Base Nacional Comum e Parte Diversificada (Salas Ambiente)</td>
+                </tr>
+                <tr>
+                  <td>Língua Portuguesa</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>Matemática</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>Ciências</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Geografia</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>2</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>História</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Língua Inglesa</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Arte</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Educação Física</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Ensino Religioso</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Projeto de Vida I</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Práticas Experimentais I</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Aulas Eletivas I</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Educação Financeira I</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Literatura, Arte e Movimento I</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Estudo Orientado I</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>2</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Pensamento Lógico e Cidadania Digital</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Empreendedorismo I</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>2</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Redação e Leitura I</td>
+                  <td>—</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Leitura e Recomposição em Língua Portuguesa</td>
+                  <td>2</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Recomposição da Aprendizagem em Matemática</td>
+                  <td>2</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>2</td>
+                </tr>
+
+                <tr class="total-row">
+                  <td>Total de Aulas Semanais</td>
+                  <td>45 aulas</td>
+                  <td>45 aulas</td>
+                  <td>45 aulas</td>
+                  <td>45 aulas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tabela-legenda">
+            * As aulas em sala e nos laboratórios de informática são distribuídas de forma intercalada nos períodos da manhã e da tarde, conforme o cronograma de cada turma.
+          </p>
+        </div>
+
+        <!-- DETALHAMENTO DOS COMPONENTES -->
+        <div class="pilares-grid">
+          <article class="pilar-card">
+            <span class="pilar-tag">Identidade e Futuro</span>
+            <h4>Projeto de Vida e Empreendedorismo</h4>
+            <p>
+              Espaços onde o estudante descobre seus talentos, desenvolve iniciativa, aprende a planejar metas pessoais e entende como transformar ideias em projetos reais.
+            </p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-tag">Autonomia de Escolha</span>
+            <h4>Aulas Eletivas e Arte em Movimento</h4>
+            <p>
+              Além de <em>Literatura, Arte e Movimento</em>, os alunos escolhem oficinas semestrais de seu interesse: danças circulares, pilates, culinária, pinturas artísticas, xadrez, esportes e poesias.
+            </p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-tag">Reforço e Aprofundamento</span>
+            <h4>Recomposição e Estudo Orientado</h4>
+            <p>
+              Com aulas específicas de <em>Recomposição em Matemática</em>, <em>Leitura</em>, <em>Redação</em> e <em>Estudo Orientado</em>, o estudante aprende a estudar e supera dificuldades dentro da própria escola.
+            </p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-tag">Tecnologia e Código</span>
+            <h4>Programação (TI) e Robótica</h4>
+            <p>
+              Nos laboratórios de informática, o professor ensina lógica de programação, tecnologia da informação e robótica educacional, preparando o jovem para o mundo digital.
+            </p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-tag">Mão na Massa</span>
+            <h4>Práticas Experimentais</h4>
+            <p>
+              Atividades investigativas e experimentos práticos que conectam os conteúdos teóricos de Ciências e Matemática com fenômenos do dia a dia.
+            </p>
+          </article>
+
+          <article class="pilar-card">
+            <span class="pilar-tag">Vida Prática</span>
+            <h4>Educação Financeira</h4>
+            <p>
+              Desenvolve desde cedo a consciência sobre planejamento, consumo responsável, orçamento familiar e tomada de decisões financeiras inteligentes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS 4 PILARES DA EDUCAÇÃO INTEGRAL -->
+    <section class="fundamentos-section">
+      <div class="container">
+        <div class="eyebrow">PRINCÍPIOS FORMATIVOS</div>
+        <h2>Os 4 Pilares do Desenvolvimento na EENSA</h2>
+        <p class="section-intro">
+          Toda a proposta pedagógica do Ensino Integral no Paraná é sustentada pelos quatro pilares da educação contemporânea, garantindo equilíbrio entre desempenho escolar e formação humana.
+        </p>
+
+        <div class="quatro-pilares">
+          <div class="fp-box">
+            <h3>1. Aprender a Conhecer</h3>
+            <p>Despertar a curiosidade intelectual, o prazer pela leitura, a pesquisa científica e a capacidade de interpretar o mundo com senso crítico.</p>
+          </div>
+
+          <div class="fp-box">
+            <h3>2. Aprender a Fazer</h3>
+            <p>Colocar o conhecimento em prática nos laboratórios, nas aulas de robótica, nas oficinas eletivas e nos projetos em equipe.</p>
+          </div>
+
+          <div class="fp-box">
+            <h3>3. Aprender a Conviver</h3>
+            <p>Cultivar o respeito às diferenças, o diálogo, a empatia e a cooperação saudável entre colegas, professores e toda a comunidade escolar.</p>
+          </div>
+
+          <div class="fp-box">
+            <h3>4. Aprender a Ser</h3>
+            <p>Fortalecer a autoestima, a autonomia, os valores éticos e a capacidade de tomar decisões responsáveis para o próprio Projeto de Vida.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTINA E CUIDADO -->
+    <section class="rotina-section">
+      <div class="container">
+        <div class="eyebrow">CONVIVÊNCIA E BEM-ESTAR</div>
+        <h2>Segurança e acolhimento durante todo o dia</h2>
+        <p class="section-intro">
+          Sabemos que confiar o dia inteiro do seu filho à escola exige tranquilidade. Nossa rotina foi estruturada para intercalar aulas nas Salas Ambiente, atividades nos laboratórios, oficinas e momentos de convivência com cuidado nutricional completo.
+        </p>
+
+        <div class="rotina-grid">
+          <div class="rotina-item">
+            <h3>🍎 5 Refeições Diárias</h3>
+            <p>
+              Cardápio elaborado por nutricionistas da rede estadual, oferecendo alimentação gratuita e balanceada desde a chegada às 07h15 até a saída às 16h30, garantindo energia durante toda a jornada.
+            </p>
+          </div>
+
+          <div class="rotina-item">
+            <h3>🤝 Transição Acolhedora (6º Ano)</h3>
+            <p>
+              Para os estudantes que chegam do 5º ano (rede municipal), realizamos um acolhimento especial no início do ano letivo para facilitar a adaptação aos novos professores, às Salas Ambiente e à rotina integral.
+            </p>
+          </div>
+
+          <div class="rotina-item">
+            <h3>👨‍👩‍👧 Parceria com a Família</h3>
+            <p>
+              A equipe pedagógica e a direção mantêm diálogo aberto e frequente com os responsáveis para acompanhar o desenvolvimento acadêmico, a frequência e o bem-estar emocional de cada estudante.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-box">
+          <h3>Horários das Refeições e Ritmo do Dia na EENSA</h3>
+          <p class="timeline-sub">
+            As aulas da Base Comum, da Parte Diversificada e as atividades nos 4 laboratórios de informática acontecem de forma intercalada tanto pela manhã quanto à tarde, acompanhadas por cinco momentos gratuitos de alimentação:
+          </p>
+          <div class="timeline-steps">
+            <div class="step">
+              <strong>07h15 · Entrada</strong>
+              <span>Acolhida e Café</span>
+              <p>Recepção na entrada com café, chá, bolachas e outras variedades antes do início das aulas.</p>
+            </div>
+
+            <div class="step">
+              <strong>09h55 · Intervalo</strong>
+              <span>Lanche da Manhã</span>
+              <p>Pausa entre as aulas da manhã para descanso, convivência no pátio e lanche nutritivo.</p>
+            </div>
+
+            <div class="step">
+              <strong>11h50 · Meio-Dia</strong>
+              <span>Almoço Completo</span>
+              <p>Refeição principal servida na escola com cardápio balanceado e intervalo supervisionado.</p>
+            </div>
+
+            <div class="step">
+              <strong>14h35 · Intervalo</strong>
+              <span>Lanche da Tarde</span>
+              <p>Pausa entre as aulas e atividades do período da tarde para descanso e lanche nutritivo.</p>
+            </div>
+
+            <div class="step">
+              <strong>16h30 · Saída</strong>
+              <span>Frutas e Bolachas</span>
+              <p>Lanche leve de despedida com frutas e bolachas antes do retorno seguro dos estudantes para casa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="eyebrow">DÚVIDAS COMUNS DAS FAMÍLIAS</div>
+        <h2>Perguntas Frequentes (FAQ)</h2>
+        <p class="section-intro">
+          Reunimos as principais dúvidas de pais e responsáveis que estão conhecendo o modelo de Tempo Integral da EENSA.
+        </p>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>1. Como funciona a troca de aulas nas Salas Ambiente?</h3>
+            <p>
+              Cada professor permanece em sua sala temática equipada para a disciplina, e os estudantes se deslocam conforme o cronograma semanal da turma. Isso torna as aulas mais dinâmicas e estimula a autonomia e organização dos jovens.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>2. Como funciona a alimentação e o horário de almoço?</h3>
+            <p>
+              Os estudantes contam com 5 momentos gratuitos de alimentação: café/chá com bolacha na entrada (07h15), lanche no intervalo da manhã (09h55), almoço completo (11h50), lanche da tarde (14h35) e frutas/bolachas na saída (16h30). No almoço, todos permanecem na escola sob supervisão.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>3. Meu filho terá muita lição de casa para fazer à noite?</h3>
+            <p>
+              Como a grade conta com horários específicos de Estudo Orientado (em sala e no laboratório), a maior parte das tarefas é realizada na própria escola, deixando a noite livre para o descanso e o convívio familiar.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>4. Existe algum custo para estudar no Tempo Integral ou usar os laboratórios?</h3>
+            <p>
+              Nenhum. A EENSA é uma escola pública da rede estadual do Paraná, oferecendo ensino, acesso aos 4 laboratórios de informática, aulas de robótica/programação e todas as 5 refeições de forma 100% gratuita.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>5. Como funcionam as aulas nos Laboratórios de Informática e Robótica?</h3>
+            <p>
+              Distribuídas durante toda a semana (manhã e tarde), as aulas nos 4 laboratórios permitem que os alunos aprendam programação (TI) e robótica, além de realizarem atividades digitais de Português, Matemática, Inglês, Redação e Pensamento Lógico.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>6. Meu filho está saindo do 5º ano. Ele vai se adaptar bem?</h3>
+            <p>
+              Sim! Nossa equipe realiza um trabalho dedicado de acolhimento logo nos primeiros dias de aula, com apoio de professores tutores e estudantes veteranos, garantindo que os alunos do 6º ano se sintam seguros e integrados rapidamente.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>7. Como funciona o controle de frequência e saídas antecipadas?</h3>
+            <p>
+              A frequência é acompanhada diariamente pelo sistema oficial da SEED-PR (Registro de Classe Online). Caso o estudante precise sair antes das 16h30 por motivo médico ou familiar, a saída ocorre apenas mediante autorização e presença do responsável na secretaria.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>8. E se o estudante tiver dificuldade em Português ou Matemática?</h3>
+            <p>
+              Nossa matriz conta com disciplinas exclusivas de <em>Recomposição da Aprendizagem em Matemática</em>, <em>Leitura e Recomposição em Língua Portuguesa</em> e <em>Redação</em>, garantindo reforço contínuo dentro da própria grade escolar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA PARA AÇÃO -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="eyebrow">FAÇA PARTE DA NOSSA COMUNIDADE</div>
+        <h2>Quer garantir uma vaga ou conhecer a escola de perto?</h2>
+        <p>
+          Realize o pré-cadastro online para o ano letivo de 2027 ou entre em contato com a nossa secretaria para agendar uma conversa com a equipe pedagógica.
+        </p>
+        <div class="cta-buttons">
+          <a href="alunos/alunos.html" class="btn-cta-principal">📝 Acessar Pré-Cadastro 2027</a>
+          <a href="index.html#contato" class="btn-cta-secundario">📞 Falar com a Secretaria</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span><strong>Escola Estadual Nossa Senhora Aparecida</strong> · Curitiba/PR</span>
+      <span>Ensino Fundamental – Anos Finais em Tempo Integral</span>
+    </div>
+  </footer>
+
+</body>
+</html>
