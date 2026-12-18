@@ -3,9 +3,10 @@
 <!-- 
   ARQUIVO: index.html 
   LOCAL: Página principal do site (www.eensa.com.br)
-  MODIFICADO EM: 17 de Dezembro de 2026, às 22:11
+  MODIFICADO EM: 18 de Dezembro de 2026, às 09:32
   
   LOG DE EVOLUÇÃO DO PROJETO:
+  - [18/12/2026 09:32] Liberado o link de Resultado Final no cartão do Portal do Aluno e adicionado aviso em destaque abaixo do botão principal da capa ("Resultado Final sai hoje às 16h30") apontando para o novo Web App do Google Apps Script.
   - [17/12/2026 22:11] Atualizada a URL do Google Apps Script nos botões "2027 - Acessar Pré-Cadastro e Rematrícula", "Pré-Cadastro 2027" e "Rematrícula 2027" para o novo link de implantação (exec).
   - [15/12/2026 08:58] Direcionados os botões de Pré-Cadastro 2027, Rematrícula 2027 e o botão principal da capa diretamente para a URL do Google Apps Script (?page=rematricula) em nova aba.
   - [14/12/2026 10:31] Adicionado o favicon oficial (logo-eensa.png) na aba do navegador e consolidada a reorganização dos serviços ativos e futuros do Portal do Aluno.
@@ -142,6 +143,13 @@
       margin-bottom: 30px;
     }
 
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
     .button {
       display: inline-block;
       padding: 14px 24px;
@@ -156,6 +164,31 @@
     .button:hover {
       background: var(--terracota);
       transform: translateY(-2px);
+    }
+
+    .resultado-aviso {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--branco);
+      border: 1px solid var(--terracota);
+      border-left: 5px solid var(--terracota);
+      color: var(--verde);
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .resultado-aviso:hover {
+      background: #fdf6f3;
+      transform: translateY(-1px);
+    }
+
+    .resultado-aviso .link-texto {
+      color: var(--terracota);
+      text-decoration: underline;
     }
 
     .hero-image {
@@ -499,9 +532,15 @@
             </p>
           </div>
 
-          <a class="button" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer">
-            2027 - Acessar Pré-Cadastro e Rematrícula
-          </a>
+          <div class="hero-actions">
+            <a class="button" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer">
+              2027 - Acessar Pré-Cadastro e Rematrícula
+            </a>
+
+            <a class="resultado-aviso" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbzeYCU5hzCYsZpjsZ-A_Rxuqa2nsWhezxhlruzZm2v8TuHO3aZghErVOm1_ySPi-Cji/exec" target="_blank" rel="noopener noreferrer">
+              <span>🏆 Resultado Final sai hoje às 16h30 · <span class="link-texto">Acessar consulta →</span></span>
+            </a>
+          </div>
         </div>
 
         <img
@@ -532,7 +571,7 @@
             <div class="aviso">Estudantes EENSA · Acessar →</div>
           </a>
 
-          <a href="alunos/alunos.html" class="btn-ativo">
+          <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbzeYCU5hzCYsZpjsZ-A_Rxuqa2nsWhezxhlruzZm2v8TuHO3aZghErVOm1_ySPi-Cji/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
             <div class="icone-texto">🏆 Resultado Final</div>
             <div class="aviso">Consultar Situação · Acessar →</div>
           </a>
