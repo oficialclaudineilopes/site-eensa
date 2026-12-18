@@ -3,9 +3,10 @@
 <!-- 
   ARQUIVO: index.html 
   LOCAL: Página principal do site (www.eensa.com.br)
-  MODIFICADO EM: 18 de Dezembro de 2026, às 09:32
+  MODIFICADO EM: 18 de Dezembro de 2026, às 09:56
   
   LOG DE EVOLUÇÃO DO PROJETO:
+  - [18/12/2026 09:56] Atualizado o link do cartão "Solicitação de Transferência" para o novo Web App do Google Apps Script e adicionada nota informativa distinguindo estudantes de 2026 (expedição em janeiro) de alunos antigos (2025 para trás - contato via WhatsApp).
   - [18/12/2026 09:32] Liberado o link de Resultado Final no cartão do Portal do Aluno e adicionado aviso em destaque abaixo do botão principal da capa ("Resultado Final sai hoje às 16h30") apontando para o novo Web App do Google Apps Script.
   - [17/12/2026 22:11] Atualizada a URL do Google Apps Script nos botões "2027 - Acessar Pré-Cadastro e Rematrícula", "Pré-Cadastro 2027" e "Rematrícula 2027" para o novo link de implantação (exec).
   - [15/12/2026 08:58] Direcionados os botões de Pré-Cadastro 2027, Rematrícula 2027 e o botão principal da capa diretamente para a URL do Google Apps Script (?page=rematricula) em nova aba.
@@ -331,6 +332,32 @@
       color: var(--salmao);
     }
 
+    .nota-transferencia {
+      margin-top: 18px;
+      background: var(--branco);
+      border: 1px solid #e1e1d8;
+      border-left: 5px solid var(--terracota);
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+      color: var(--texto);
+      line-height: 1.55;
+    }
+
+    .nota-transferencia strong {
+      color: var(--verde);
+    }
+
+    .nota-transferencia a {
+      color: var(--terracota);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .nota-transferencia a:hover {
+      color: var(--verde);
+    }
+
     .learning {
       background: var(--verde-claro);
     }
@@ -576,10 +603,16 @@
             <div class="aviso">Consultar Situação · Acessar →</div>
           </a>
 
-          <a href="alunos/alunos.html" class="btn-ativo">
+          <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbxlQ1PqtraLoBCSXI1W_QYXVhjQp4GV5W_FoztjhuThNHzTAEuhiTbwUBT5ktgdFdjV/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
             <div class="icone-texto">🏫 Solicitação de Transferência</div>
-            <div class="aviso">Mudança de Escola 2027 · Acessar →</div>
+            <div class="aviso">Alunos de 2026 · Acessar →</div>
           </a>
+        </div>
+
+        <div class="nota-transferencia">
+          <strong>ℹ️ Sobre a Solicitação de Transferência 2027:</strong><br>
+          • <strong>Estudantes que cursaram em 2026:</strong> podem solicitar a transferência pelo botão acima — o documento será expedido no mês de <strong>janeiro</strong>.<br>
+          • <strong>Alunos anteriores a 2026 (2025 para trás – inativos):</strong> aguarde que em breve teremos novidades para solicitação online. Enquanto isso, entre em contato pelo <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">WhatsApp da escola (41) 97401-3657</a>.
         </div>
 
         <div class="grupo-titulo secundario">🕒 Rotina Escolar e Documentos (Em Implantação)</div>
