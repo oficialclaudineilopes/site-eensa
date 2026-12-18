@@ -3,9 +3,10 @@
 <!-- 
   ARQUIVO: index.html 
   LOCAL: Página principal do site (www.eensa.com.br)
-  MODIFICADO EM: 18 de Dezembro de 2026, às 09:56
+  MODIFICADO EM: 18 de Dezembro de 2026, às 09:59
   
   LOG DE EVOLUÇÃO DO PROJETO:
+  - [18/12/2026 09:59] Inserido aviso de recesso da secretaria (21/12/2026 a 01/01/2027) no topo do site e na caixa de contato, informando retorno do atendimento em 04/01/2027 das 8h às 12h e das 13h às 16h.
   - [18/12/2026 09:56] Atualizado o link do cartão "Solicitação de Transferência" para o novo Web App do Google Apps Script e adicionada nota informativa distinguindo estudantes de 2026 (expedição em janeiro) de alunos antigos (2025 para trás - contato via WhatsApp).
   - [18/12/2026 09:32] Liberado o link de Resultado Final no cartão do Portal do Aluno e adicionado aviso em destaque abaixo do botão principal da capa ("Resultado Final sai hoje às 16h30") apontando para o novo Web App do Google Apps Script.
   - [17/12/2026 22:11] Atualizada a URL do Google Apps Script nos botões "2027 - Acessar Pré-Cadastro e Rematrícula", "Pré-Cadastro 2027" e "Rematrícula 2027" para o novo link de implantação (exec).
@@ -102,6 +103,21 @@
 
     nav a:hover {
       color: var(--terracota);
+    }
+
+    /* BANNER DE RECESSO DA SECRETARIA */
+    .banner-recesso {
+      background: var(--terracota);
+      color: var(--branco);
+      text-align: center;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .banner-recesso strong {
+      font-weight: 700;
     }
 
     .hero {
@@ -409,6 +425,17 @@
       font-weight: 600;
     }
 
+    .recesso-destaque {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fdf6f3;
+      border-left: 4px solid var(--terracota);
+      border-radius: 4px;
+      color: #7c351e;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
     footer {
       background: var(--verde);
       color: var(--branco);
@@ -536,6 +563,10 @@
       </nav>
     </div>
   </header>
+
+  <div class="banner-recesso" role="alert">
+    📢 <strong>Aviso Importante — Recesso da Secretaria:</strong> No período de <strong>21/12/2026 a 01/01/2027</strong> a secretaria estará em recesso. Atendimento normal a partir do dia <strong>04/01/2027</strong>, das <strong>8h às 12h e das 13h às 16h</strong>.
+  </div>
 
   <main>
 
@@ -734,8 +765,11 @@
         <div class="contact-info-box">
           📍 Curitiba/PR <br><br>
           📞 Secretaria: (41) 3346-6711 <br>
-          📱 WhatsApp: (41) 97401-3657 <br><br>
-          🕒 Horário de Atendimento: 08:00 às 11:30 e das 13:00 às 16:30
+          📱 WhatsApp: (41) 97401-3657 <br>
+          <div class="recesso-destaque">
+            📢 <strong>Recesso da Secretaria:</strong> De 21/12/2026 a 01/01/2027 a secretaria estará em recesso.<br>
+            🕒 <strong>Atendimento a partir de 04/01/2027:</strong> das 8h às 12h e das 13h às 16h.
+          </div>
         </div>
         <br>
 
