@@ -3,21 +3,14 @@
 <!-- 
   ARQUIVO: index.html 
   LOCAL: Página principal do site (www.eensa.com.br)
-  MODIFICADO EM: 18 de Dezembro de 2026, às 09:59
+  MODIFICADO EM: 19 de Dezembro de 2026, às 19:57
   
   LOG DE EVOLUÇÃO DO PROJETO:
-  - [18/12/2026 09:59] Inserido aviso de recesso da secretaria (21/12/2026 a 01/01/2027) no topo do site e na caixa de contato, informando retorno do atendimento em 04/01/2027 das 8h às 12h e das 13h às 16h.
-  - [18/12/2026 09:56] Atualizado o link do cartão "Solicitação de Transferência" para o novo Web App do Google Apps Script e adicionada nota informativa distinguindo estudantes de 2026 (expedição em janeiro) de alunos antigos (2025 para trás - contato via WhatsApp).
-  - [18/12/2026 09:32] Liberado o link de Resultado Final no cartão do Portal do Aluno e adicionado aviso em destaque abaixo do botão principal da capa ("Resultado Final sai hoje às 16h30") apontando para o novo Web App do Google Apps Script.
-  - [17/12/2026 22:11] Atualizada a URL do Google Apps Script nos botões "2027 - Acessar Pré-Cadastro e Rematrícula", "Pré-Cadastro 2027" e "Rematrícula 2027" para o novo link de implantação (exec).
-  - [15/12/2026 08:58] Direcionados os botões de Pré-Cadastro 2027, Rematrícula 2027 e o botão principal da capa diretamente para a URL do Google Apps Script (?page=rematricula) em nova aba.
-  - [14/12/2026 10:31] Adicionado o favicon oficial (logo-eensa.png) na aba do navegador e consolidada a reorganização dos serviços ativos e futuros do Portal do Aluno.
-  - [10/12/2026 12:11] Reorganizada a seção "Portal do Aluno e Responsável" separando os serviços ativos (Rematrícula, Resultado Final, Pré-Cadastro 2027 e Solicitação de Transferência apontando para alunos/alunos.html) dos serviços em implantação (Calendário Escolar, Horário Escolar, Cardápio e 2ª Via de Histórico - alunos antigos).
-  - [25/11/2026 14:55] Atualizados os links de "Portal do Aluno" e "Pré-Cadastro/Rematrícula" para apontar para a subpasta alunos/alunos.html.
-  - [25/11/2026 14:43] Redirecionados os links de "Portal do Aluno" e "Pré-Cadastro/Rematrícula" para a nova página interna; iniciado o registro de log de evolução no cabeçalho.
-  - [18/11/2026 07:43] Inserida a logomarca oficial (logo-eensa.png) no cabeçalho, ajustado o tamanho da fonte do título principal e atualizado o texto com a descrição das Aulas Eletivas e imagem (foto-eletivas.jpeg).
-  - [16/11/2026 14:05] Adicionado bloco de comentário padrão no topo e expandido o conteúdo de apresentação do Ensino em Tempo Integral.
-  - [15/11/2026 19:48] Atualizado o redirecionamento do Portal do Professor para professores/mestres.html.
+  - [19/12/2026 19:57] Consolidada a versão final sem emojis com ícones de linha SVG e grade simétrica 3x2 no Portal do Aluno, integrando as listas de material 2027 (6º ano e 7º ao 9º ano).
+  - [19/12/2026 19:21] Adicionado o cartão "Lista de Material 2027 (6º Ano)" no Portal do Aluno; removidos o aviso solto de Resultado Final da capa e a nota textual de transferência.
+  - [18/12/2026 09:59] Inserido aviso de recesso da secretaria (21/12/2026 a 01/01/2027) no topo do site e na caixa de contato.
+  - [18/12/2026 09:56] Atualizado o link do cartão "Solicitação de Transferência" para o Web App do Google Apps Script.
+  - [18/12/2026 09:32] Liberado o link de Resultado Final no cartão do Portal do Aluno.
 -->
 <head>
   <meta charset="UTF-8">
@@ -59,8 +52,30 @@
     }
 
     .container {
-      width: min(1120px, 90%);
+      width: min(1140px, 90%);
       margin: 0 auto;
+    }
+
+    /* ÍCONES DE LINHA (SVG) */
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
     }
 
     header {
@@ -109,11 +124,20 @@
     .banner-recesso {
       background: var(--terracota);
       color: var(--branco);
-      text-align: center;
       padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 500;
       line-height: 1.45;
+    }
+
+    .banner-recesso-inner {
+      width: min(1140px, 94%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
     }
 
     .banner-recesso strong {
@@ -121,7 +145,7 @@
     }
 
     .hero {
-      padding: 90px 0;
+      padding: 84px 0;
       background: var(--creme);
     }
 
@@ -151,7 +175,7 @@
     .learning p,
     .contact p {
       color: var(--texto);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       max-width: 600px;
       margin-bottom: 15px;
     }
@@ -160,19 +184,14 @@
       margin-bottom: 30px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
     .button {
-      display: inline-block;
-      padding: 14px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
       color: var(--branco);
       background: var(--verde);
-      border-radius: 4px;
+      border-radius: 5px;
       font-weight: 700;
       transition: 0.2s ease;
       text-align: center;
@@ -183,40 +202,15 @@
       transform: translateY(-2px);
     }
 
-    .resultado-aviso {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--branco);
-      border: 1px solid var(--terracota);
-      border-left: 5px solid var(--terracota);
-      color: var(--verde);
-      padding: 12px 18px;
-      border-radius: 4px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .resultado-aviso:hover {
-      background: #fdf6f3;
-      transform: translateY(-1px);
-    }
-
-    .resultado-aviso .link-texto {
-      color: var(--terracota);
-      text-decoration: underline;
-    }
-
     .hero-image {
       width: 100%;
       min-height: 430px;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     section {
-      padding: 90px 0;
+      padding: 86px 0;
     }
 
     .about {
@@ -247,7 +241,7 @@
     .card {
       background: var(--branco);
       padding: 28px;
-      border-radius: 4px;
+      border-radius: 6px;
       border: 1px solid #e1e1d8;
     }
 
@@ -260,10 +254,10 @@
       color: var(--texto);
     }
 
-    /* PORTAL DE SERVIÇOS REORGANIZADO */
+    /* PORTAL DE SERVIÇOS */
     .portal-servicos {
       background: var(--creme);
-      padding: 70px 0;
+      padding: 74px 0;
       border-top: 1px solid #e1e1d8;
     }
 
@@ -280,7 +274,7 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--verde);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -288,10 +282,17 @@
 
     .grupo-titulo.secundario {
       color: var(--texto);
-      margin-top: 36px;
+      margin-top: 40px;
     }
     
-    .botoes-grid { 
+    /* GRADE 3x2 SIMÉTRICA PARA OS 6 SERVIÇOS ATIVOS */
+    .botoes-grid-ativos { 
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .botoes-grid-breve {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
@@ -300,78 +301,59 @@
     .btn-ativo {
       background-color: var(--verde);
       color: var(--branco);
-      min-height: 92px;
-      padding: 16px;
+      min-height: 108px;
+      padding: 20px 18px;
       border-radius: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       text-decoration: none;
       font-weight: 700;
       transition: 0.2s ease;
       border: 1px solid var(--verde);
+      box-shadow: 0 2px 8px rgba(24, 61, 56, 0.08);
     }
+
     .btn-ativo:hover {
       background-color: var(--terracota);
       border-color: var(--terracota);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(182, 87, 55, 0.2);
     }
     
     .btn-breve {
       background-color: var(--verde-claro);
       color: var(--texto);
-      min-height: 92px;
-      padding: 16px;
+      min-height: 98px;
+      padding: 18px 14px;
       border-radius: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 7px;
       cursor: not-allowed;
       border: 1px dashed #b8c9be;
       opacity: 0.88;
     }
     
     .icone-texto {
-      font-size: 0.96rem;
-      margin-bottom: 6px;
+      font-size: 0.98rem;
       text-align: center;
       line-height: 1.3;
     }
+
     .aviso {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--terracota);
+      text-align: center;
     }
+
     .btn-ativo .aviso {
       color: var(--salmao);
-    }
-
-    .nota-transferencia {
-      margin-top: 18px;
-      background: var(--branco);
-      border: 1px solid #e1e1d8;
-      border-left: 5px solid var(--terracota);
-      border-radius: 6px;
-      padding: 16px 20px;
-      font-size: 0.94rem;
-      color: var(--texto);
-      line-height: 1.55;
-    }
-
-    .nota-transferencia strong {
-      color: var(--verde);
-    }
-
-    .nota-transferencia a {
-      color: var(--terracota);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
-    .nota-transferencia a:hover {
-      color: var(--verde);
     }
 
     .learning {
@@ -382,7 +364,7 @@
       width: 100%;
       min-height: 330px;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .school-life {
@@ -417,23 +399,38 @@
     
     .contact-info-box {
       background: var(--branco);
-      padding: 20px;
-      border-radius: 4px;
+      padding: 22px;
+      border-radius: 6px;
       margin-top: 20px;
-      max-width: 600px;
+      max-width: 620px;
       color: var(--verde);
       font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contato-linha {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    .contato-linha .icon {
+      color: var(--terracota);
     }
 
     .recesso-destaque {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 8px;
+      padding: 13px 15px;
       background: #fdf6f3;
       border-left: 4px solid var(--terracota);
       border-radius: 4px;
       color: #7c351e;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       line-height: 1.5;
+      font-weight: 500;
     }
 
     footer {
@@ -455,42 +452,106 @@
     }
     
     .rodape-botoes {
-      display: flex; gap: 15px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
     }
 
     .btn-restrito {
-      padding: 8px 16px; background-color: transparent; color: var(--salmao);
-      border: 1px solid var(--salmao); border-radius: 4px; font-size: 0.9rem;
-      font-weight: 700; cursor: pointer; transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      background-color: transparent;
+      color: var(--salmao);
+      border: 1px solid var(--salmao);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
     }
-    .btn-restrito:hover { background-color: var(--salmao); color: var(--verde); }
+
+    .btn-restrito:hover {
+      background-color: var(--salmao);
+      color: var(--verde);
+    }
 
     .modal-overlay {
-      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(24,61,56,0.8); justify-content: center; align-items: center; z-index: 9999;
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(24,61,56,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
     }
-    .modal-box {
-      background: var(--creme); padding: 30px; border-radius: 4px; text-align: center;
-      width: 320px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
-    .modal-box h3 { margin-top: 0; color: var(--verde); margin-bottom: 10px; }
-    .modal-box input {
-      width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc;
-      border-radius: 4px; font-size: 1rem; text-align: center;
-    }
-    .btn-validar {
-      background: var(--verde); color: var(--branco); padding: 12px 20px; border: none;
-      border-radius: 4px; cursor: pointer; font-weight: 700; width: 100%; font-size: 1rem;
-    }
-    .btn-validar:hover { background: var(--terracota); }
-    .btn-cancelar {
-      background: none; color: var(--texto); border: none; margin-top: 15px;
-      cursor: pointer; text-decoration: underline; font-weight: 600;
-    }
-    .erro { color: #d32f2f; font-size: 0.85rem; display: none; margin-bottom: 15px; font-weight: 700; }
 
-    @media (max-width: 900px) {
-      .botoes-grid {
+    .modal-box {
+      background: var(--creme);
+      padding: 30px;
+      border-radius: 6px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .modal-box h3 {
+      margin-top: 0;
+      color: var(--verde);
+      margin-bottom: 10px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .btn-validar {
+      background: var(--verde);
+      color: var(--branco);
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .btn-validar:hover {
+      background: var(--terracota);
+    }
+
+    .btn-cancelar {
+      background: none;
+      color: var(--texto);
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .erro {
+      color: #d32f2f;
+      font-size: 0.85rem;
+      display: none;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .botoes-grid-ativos,
+      .botoes-grid-breve {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -520,11 +581,11 @@
       }
 
       .hero {
-        padding: 60px 0;
+        padding: 56px 0;
       }
 
       section {
-        padding: 60px 0;
+        padding: 56px 0;
       }
 
       .cards {
@@ -536,8 +597,9 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .botoes-grid {
+    @media (max-width: 540px) {
+      .botoes-grid-ativos,
+      .botoes-grid-breve {
         grid-template-columns: 1fr;
       }
     }
@@ -554,7 +616,7 @@
       </div>
 
       <nav>
-        <a href="alunos/alunos.html">Portal do Aluno</a>
+        <a href="#portal">Portal do Aluno</a>
         <a onclick="abrirModal('professores')">Portal do Professor</a>
         <a href="#escola">Nossa escola</a>
         <a href="#anos-finais">Anos finais</a>
@@ -565,7 +627,16 @@
   </header>
 
   <div class="banner-recesso" role="alert">
-    📢 <strong>Aviso Importante — Recesso da Secretaria:</strong> No período de <strong>21/12/2026 a 01/01/2027</strong> a secretaria estará em recesso. Atendimento normal a partir do dia <strong>04/01/2027</strong>, das <strong>8h às 12h e das 13h às 16h</strong>.
+    <div class="banner-recesso-inner">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>
+        <strong>Aviso Importante — Recesso da Secretaria:</strong> No período de <strong>21/12/2026 a 01/01/2027</strong> a secretaria estará em recesso. Atendimento normal a partir do dia <strong>04/01/2027</strong>, das <strong>8h às 12h e das 13h às 16h</strong>.
+      </span>
+    </div>
   </div>
 
   <main>
@@ -590,15 +661,13 @@
             </p>
           </div>
 
-          <div class="hero-actions">
-            <a class="button" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer">
-              2027 - Acessar Pré-Cadastro e Rematrícula
-            </a>
-
-            <a class="resultado-aviso" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbzeYCU5hzCYsZpjsZ-A_Rxuqa2nsWhezxhlruzZm2v8TuHO3aZghErVOm1_ySPi-Cji/exec" target="_blank" rel="noopener noreferrer">
-              <span>🏆 Resultado Final sai hoje às 16h30 · <span class="link-texto">Acessar consulta →</span></span>
-            </a>
-          </div>
+          <a class="button" href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer">
+            <span>2027 - Acessar Pré-Cadastro e Rematrícula</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
 
         <img
@@ -614,57 +683,126 @@
         <div class="eyebrow">SERVIÇOS ONLINE</div>
         <h2>Portal do Aluno e Responsável</h2>
         <p class="portal-subtitulo">
-          Acesse abaixo os serviços digitais disponíveis no Portal do Aluno para solicitações e consultas referentes ao ano letivo de 2027.
+          Acesse abaixo os serviços digitais disponíveis para solicitações, consultas e informações referentes ao ano letivo de 2027.
         </p>
 
-        <div class="grupo-titulo">🟢 Serviços Disponíveis Agora (Acesso Direto)</div>
-        <div class="botoes-grid">
+        <div class="grupo-titulo">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Serviços Disponíveis Agora (Acesso Direto)</span>
+        </div>
+
+        <div class="botoes-grid-ativos">
           <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
-            <div class="icone-texto">📝 Pré-Cadastro 2027</div>
-            <div class="aviso">Novos Estudantes · Acessar →</div>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <div class="icone-texto">Pré-Cadastro 2027</div>
+            <div class="aviso">Novos Estudantes · Acessar</div>
           </a>
 
           <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbwxpap-PnSvm71IBD2D325hWg-XW3nSacal4YDc6zZ0bhwcNTgiyeY8a3WDdC-ppInWVg/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
-            <div class="icone-texto">🔄 Rematrícula 2027</div>
-            <div class="aviso">Estudantes EENSA · Acessar →</div>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <div class="icone-texto">Rematrícula 2027</div>
+            <div class="aviso">Estudantes EENSA · Acessar</div>
           </a>
 
           <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbzeYCU5hzCYsZpjsZ-A_Rxuqa2nsWhezxhlruzZm2v8TuHO3aZghErVOm1_ySPi-Cji/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
-            <div class="icone-texto">🏆 Resultado Final</div>
-            <div class="aviso">Consultar Situação · Acessar →</div>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            <div class="icone-texto">Resultado Final</div>
+            <div class="aviso">Consultar Situação · Acessar</div>
           </a>
 
           <a href="https://script.google.com/a/macros/escola.pr.gov.br/s/AKfycbxlQ1PqtraLoBCSXI1W_QYXVhjQp4GV5W_FoztjhuThNHzTAEuhiTbwUBT5ktgdFdjV/exec" target="_blank" rel="noopener noreferrer" class="btn-ativo">
-            <div class="icone-texto">🏫 Solicitação de Transferência</div>
-            <div class="aviso">Alunos de 2026 · Acessar →</div>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <polyline points="10 15 15 15 13 13"></polyline>
+              <line x1="15" y1="15" x2="13" y2="17"></line>
+            </svg>
+            <div class="icone-texto">Solicitação de Transferência</div>
+            <div class="aviso">Alunos de 2026 · Acessar</div>
+          </a>
+
+          <a href="lista-material_2027-6ano.html" class="btn-ativo">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <div class="icone-texto">Lista de Material 2027 · 6º Ano</div>
+            <div class="aviso">Checklist Online · Acessar</div>
+          </a>
+
+          <a href="lista-material_2027-7a9ano.html" class="btn-ativo">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <div class="icone-texto">Lista de Material 2027 · 7º ao 9º</div>
+            <div class="aviso">Checklist Online · Acessar</div>
           </a>
         </div>
 
-        <div class="nota-transferencia">
-          <strong>ℹ️ Sobre a Solicitação de Transferência 2027:</strong><br>
-          • <strong>Estudantes que cursaram em 2026:</strong> podem solicitar a transferência pelo botão acima — o documento será expedido no mês de <strong>janeiro</strong>.<br>
-          • <strong>Alunos anteriores a 2026 (2025 para trás – inativos):</strong> aguarde que em breve teremos novidades para solicitação online. Enquanto isso, entre em contato pelo <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">WhatsApp da escola (41) 97401-3657</a>.
+        <div class="grupo-titulo secundario">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Rotina Escolar e Documentos (Em Implantação)</span>
         </div>
 
-        <div class="grupo-titulo secundario">🕒 Rotina Escolar e Documentos (Em Implantação)</div>
-        <div class="botoes-grid">
+        <div class="botoes-grid-breve">
           <div class="btn-breve">
-            <div class="icone-texto">📅 Calendário Escolar</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <div class="icone-texto">Calendário Escolar</div>
             <div class="aviso">(Em breve)</div>
           </div>
 
           <div class="btn-breve">
-            <div class="icone-texto">⏰ Horário Escolar</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div class="icone-texto">Horário Escolar</div>
             <div class="aviso">(Em breve)</div>
           </div>
 
           <div class="btn-breve">
-            <div class="icone-texto">🍲 Cardápio</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+              <path d="M7 2v20"></path>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+            <div class="icone-texto">Cardápio</div>
             <div class="aviso">(Em breve)</div>
           </div>
 
           <div class="btn-breve">
-            <div class="icone-texto">📄 2ª Via de Histórico</div>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <div class="icone-texto">2ª Via de Histórico</div>
             <div class="aviso">Alunos Antigos · (Em breve)</div>
           </div>
         </div>
@@ -763,18 +901,50 @@
         </p>
         
         <div class="contact-info-box">
-          📍 Curitiba/PR <br><br>
-          📞 Secretaria: (41) 3346-6711 <br>
-          📱 WhatsApp: (41) 97401-3657 <br>
+          <div class="contato-linha">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Rua José Osires Baglioli, 150 · Curitiba/PR</span>
+          </div>
+
+          <div class="contato-linha">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Secretaria: (41) 3346-6711</span>
+          </div>
+
+          <div class="contato-linha">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp Secretaria: (41) 97401-3657</span>
+          </div>
+
+          <div class="contato-linha">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Equipe Pedagógica (Fone/Whats): (41) 3268-4281</span>
+          </div>
+
           <div class="recesso-destaque">
-            📢 <strong>Recesso da Secretaria:</strong> De 21/12/2026 a 01/01/2027 a secretaria estará em recesso.<br>
-            🕒 <strong>Atendimento a partir de 04/01/2027:</strong> das 8h às 12h e das 13h às 16h.
+            <strong>Recesso da Secretaria:</strong> De 21/12/2026 a 01/01/2027 a secretaria estará em recesso.<br>
+            <strong>Atendimento a partir de 04/01/2027:</strong> das 8h às 12h e das 13h às 16h.
           </div>
         </div>
         <br>
 
-        <a class="button" href="https://wa.me/5541974013657" target="_blank">
-          Chamar no WhatsApp
+        <a class="button" href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Chamar no WhatsApp</span>
         </a>
       </div>
     </section>
@@ -789,8 +959,21 @@
       </div>
       
       <div class="rodape-botoes">
-        <button class="btn-restrito" onclick="abrirModal('professores')">🔒 Área do Professor</button>
-        <button class="btn-restrito" onclick="abrirModal('secretaria')">🔒 Área da Secretaria</button>
+        <button class="btn-restrito" onclick="abrirModal('professores')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Área do Professor</span>
+        </button>
+
+        <button class="btn-restrito" onclick="abrirModal('secretaria')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Área da Secretaria</span>
+        </button>
       </div>
     </div>
   </footer>
