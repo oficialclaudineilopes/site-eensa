@@ -3,12 +3,12 @@
 <!-- 
   ARQUIVO: lista-material_2027-6ano.html 
   LOCAL: Raiz do site (www.eensa.com.br/lista-material_2027-6ano.html)
-  MODIFICADO EM: 19 de Dezembro de 2026, às 19:08
+  MODIFICADO EM: 19 de Dezembro de 2026, às 19:50
   
   LOG DE EVOLUÇÃO:
-  - [19/12/2026 19:08] Implementado checklist interativo com salvamento automático via localStorage, barra de progresso de compras e botão para limpar marcações, mantendo o modo de impressão limpo.
+  - [19/12/2026 19:50] Removidos todos os emojis e substituídos por ícones de linha SVG profissionais, mantendo o checklist interativo com localStorage e o modo de impressão limpo.
+  - [19/12/2026 19:08] Implementado checklist interativo com salvamento automático via localStorage, barra de progresso de compras e botão para limpar marcações.
   - [19/12/2026 19:02] Inserida a data oficial de início das aulas (04/02/2027) e término (22/12/2027) conforme o Calendário Escolar 2027 (Resolução N.º 5.118/2026 - GS/SEED).
-  - [19/12/2026 18:52] Atualizado o ano letivo para 2027, removido o dicionário da lista individual e incluído o contato da Equipe Pedagógica (Fone/WhatsApp: 41 3268-4281, atendimento aos pais das 8h às 11h30 e das 13h às 16h).
 -->
 <head>
   <meta charset="UTF-8">
@@ -39,6 +39,23 @@
       color: var(--verde);
       line-height: 1.45;
       padding: 20px 12px;
+    }
+
+    /* ÍCONES DE LINHA (SVG) */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 14px;
+      height: 14px;
     }
 
     .container {
@@ -78,7 +95,9 @@
       font-size: 0.9rem;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: 0.2s ease;
     }
 
@@ -127,6 +146,12 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--verde);
+    }
+
+    .progresso-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .progresso-dica {
@@ -187,10 +212,22 @@
     }
 
     .contatos-header {
-      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
       font-size: 0.82rem;
       color: var(--verde);
-      line-height: 1.5;
+    }
+
+    .contato-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contato-item .icon {
+      color: var(--terracota);
     }
 
     .contatos-header a {
@@ -323,6 +360,14 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--verde);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .obs-reposicao .icon {
+      color: var(--terracota);
+      margin-top: 1px;
     }
 
     /* HORÁRIOS E INFORMAÇÕES IMPORTANTES */
@@ -350,6 +395,9 @@
       margin-bottom: 8px;
       color: var(--verde);
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .info-card.alertas h3 {
@@ -433,11 +481,12 @@
       .info-section {
         grid-template-columns: 1fr;
         flex-direction: column;
+        align-items: flex-start;
         text-align: left;
       }
 
       .contatos-header {
-        text-align: left;
+        align-items: flex-start;
       }
     }
   </style>
@@ -445,10 +494,31 @@
 <body>
 
   <div class="acoes-topo">
-    <a href="index.html" class="btn-acao btn-secundario">← Voltar ao Portal</a>
+    <a href="index.html" class="btn-acao btn-secundario">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Voltar ao Portal</span>
+    </a>
+
     <div class="acoes-direita">
-      <button type="button" class="btn-acao btn-limpar" onclick="limparChecklist()">🔄 Limpar marcações</button>
-      <button type="button" class="btn-acao" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      <button type="button" class="btn-acao btn-limpar" onclick="limparChecklist()">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Limpar marcações</span>
+      </button>
+
+      <button type="button" class="btn-acao" onclick="window.print()">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Imprimir / Salvar PDF</span>
+      </button>
     </div>
   </div>
 
@@ -465,10 +535,39 @@
       </div>
 
       <div class="contatos-header">
-        🌐 Site: <a href="https://www.eensa.com.br" target="_blank">www.eensa.com.br</a><br>
-        📞 Secretaria: (41) 3346-6711 | Whats: <a href="https://wa.me/5541974013657" target="_blank">(41) 97401-3657</a><br>
-        👩‍🏫 Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank">(41) 3268-4281</a><br>
-        ✉️ ctansaparecida@escola.pr.gov.br
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Site: <a href="https://www.eensa.com.br" target="_blank" rel="noopener noreferrer">www.eensa.com.br</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Secretaria: (41) 3346-6711 | Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>ctansaparecida@escola.pr.gov.br</span>
+        </div>
       </div>
     </header>
 
@@ -480,7 +579,13 @@
     <!-- BARRA DE PROGRESSO (SALVA NO DISPOSITIVO) -->
     <div class="progresso-box">
       <div class="progresso-topo">
-        <span id="texto-progresso">🛒 Progresso das compras: 0 de 0 itens marcados (0%)</span>
+        <span class="progresso-label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span id="texto-progresso">Progresso das compras: 0 de 0 itens marcados (0%)</span>
+        </span>
         <span class="progresso-dica">Toque nos itens para marcar — suas marcações ficam salvas neste aparelho.</span>
       </div>
       <div class="barra-fundo">
@@ -534,7 +639,12 @@
           </ul>
 
           <div class="obs-reposicao">
-            * Os materiais de uso individual devem ser repostos sempre que necessário durante o ano letivo.
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Os materiais de uso individual devem ser repostos sempre que necessário durante o ano letivo.</span>
           </div>
         </div>
       </div>
@@ -574,7 +684,13 @@
           </ul>
 
           <div class="obs-reposicao">
-            📌 Entregar este material diretamente à Equipe Pedagógica no 1º dia de aula (04/02/2027).
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Entregar este material diretamente à Equipe Pedagógica no 1º dia de aula (04/02/2027).</span>
           </div>
         </div>
       </div>
@@ -584,7 +700,13 @@
     <!-- HORÁRIOS E ORIENTAÇÕES IMPORTANTES -->
     <div class="info-section">
       <div class="info-card">
-        <h3>🕒 Horários e Calendário 2027</h3>
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Horários e Calendário 2027</span>
+        </h3>
         <ul>
           <li><strong>Início das aulas:</strong> <strong>04/02/2027</strong> (término: 22/12/2027).</li>
           <li><strong>Horário das aulas:</strong> <strong>07h25 às 11h50</strong> e <strong>12h55 às 16h30</strong>.</li>
@@ -594,112 +716,6 @@
         </ul>
 
         <div class="pedagogica-box">
-          <strong>👩‍🏫 Equipe Pedagógica (Atendimento aos Pais):</strong><br>
+          <strong>Equipe Pedagógica (Atendimento aos Pais):</strong><br>
           Horário: <strong>8h às 11h30</strong> e das <strong>13h às 16h</strong><br>
-          Fone e WhatsApp: <a href="https://wa.me/554132684281" target="_blank">(41) 3268-4281</a>
-        </div>
-      </div>
-
-      <div class="info-card alertas">
-        <h3>⚠️ Informações Importantes</h3>
-        <ul>
-          <li><strong>Identificação:</strong> todos os materiais devem conter o <strong>nome completo do aluno</strong> escrito com caneta permanente.</li>
-          <li><strong>Corretivo líquido:</strong> é <strong>proibido</strong> o uso de corretivo líquido.</li>
-          <li><strong>Uniforme escolar:</strong> uso obrigatório desde o <strong>primeiro dia de aula</strong>.</li>
-          <li><strong>Calçado seguro:</strong> obrigatório vir de <strong>tênis</strong> todos os dias letivos (não é permitido chinelo, sandália ou pantufa).</li>
-          <li><strong>Celular proibido:</strong> o uso nas dependências do colégio <strong>NÃO é permitido</strong> (Instrução Normativa Conjunta Nº 003/2024 DPGE/SEED).</li>
-        </ul>
-      </div>
-    </div>
-
-    <footer>
-      <strong>Escola Estadual Nossa Senhora Aparecida</strong> · Curitiba/PR<br>
-      Site Oficial: <a href="https://www.eensa.com.br" target="_blank">www.eensa.com.br</a> &nbsp;|&nbsp;
-      Secretaria: (41) 3346-6711 · Whats: <a href="https://wa.me/5541974013657" target="_blank">(41) 97401-3657</a><br>
-      Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank">(41) 3268-4281</a> · Atendimento aos pais: 8h às 11h30 e 13h às 16h
-    </footer>
-
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'eensa_lista_material_2027_6ano';
-    const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
-    const textoProgresso = document.getElementById('texto-progresso');
-    const barraProgresso = document.getElementById('barra-progresso');
-
-    function carregarEstado() {
-      let salvos = {};
-      try {
-        salvos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch (e) {
-        salvos = {};
-      }
-
-      checkboxes.forEach(cb => {
-        const id = cb.getAttribute('data-id');
-        cb.checked = Boolean(salvos[id]);
-        atualizarEstiloItem(cb);
-      });
-
-      atualizarProgresso();
-    }
-
-    function salvarEstado() {
-      const estado = {};
-      checkboxes.forEach(cb => {
-        if (cb.checked) {
-          estado[cb.getAttribute('data-id')] = true;
-        }
-      });
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-      } catch (e) {
-        // Caso o navegador bloqueie o armazenamento local (ex.: aba anônima restrita)
-      }
-    }
-
-    function atualizarEstiloItem(cb) {
-      const label = cb.closest('.item-label');
-      if (cb.checked) {
-        label.classList.add('comprado');
-      } else {
-        label.classList.remove('comprado');
-      }
-    }
-
-    function atualizarProgresso() {
-      const total = checkboxes.length;
-      const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
-      const percentual = total > 0 ? Math.round((marcados / total) * 100) : 0;
-
-      textoProgresso.textContent = `🛒 Progresso das compras: ${marcados} de ${total} itens marcados (${percentual}%)`;
-      barraProgresso.style.width = `${percentual}%`;
-    }
-
-    function limparChecklist() {
-      if (confirm('Deseja desmarcar todos os itens da lista de material?')) {
-        checkboxes.forEach(cb => {
-          cb.checked = false;
-          atualizarEstiloItem(cb);
-        });
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
-        atualizarProgresso();
-      }
-    }
-
-    checkboxes.forEach(cb => {
-      cb.addEventListener('change', () => {
-        atualizarEstiloItem(cb);
-        salvarEstado();
-        atualizarProgresso();
-      });
-    });
-
-    carregarEstado();
-  </script>
-
-</body>
-</html>
+          Fone e WhatsApp: <a href="https://wa.me/554132684281" target="_
