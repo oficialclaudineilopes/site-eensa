@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- 
+  ARQUIVO: lista-material_2027-7a9ano.html 
+  LOCAL: Raiz do site (www.eensa.com.br/lista-material_2027-7a9ano.html)
+  MODIFICADO EM: 19 de Dezembro de 2026, às 19:52
+  
+  LOG DE EVOLUÇÃO:
+  - [19/12/2026 19:52] Removidos todos os emojis e substituídos por ícones de linha SVG profissionais, mantendo o checklist interativo com localStorage e o modo de impressão limpo.
+  - [19/12/2026 19:29] Criada a Lista de Material Escolar 2027 - 7º, 8º e 9º Anos com checklist interativo via localStorage, barra de progresso, botão de impressão e atualizações do Calendário Escolar 2027 (Resolução N.º 5.118/2026 - GS/SEED).
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Material Escolar 2027 - 7º ao 9º Ano | EENSA</title>
+  <link rel="icon" type="image/png" href="logo-eensa.png">
+
+  <style>
+    :root {
+      --verde: #183d38;
+      --verde-claro: #e8eee6;
+      --creme: #f5f3ec;
+      --terracota: #b65737;
+      --salmao: #e6a781;
+      --texto: #3d4d48;
+      --branco: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--creme);
+      color: var(--verde);
+      line-height: 1.45;
+      padding: 20px 12px;
+    }
+
+    /* ÍCONES DE LINHA (SVG) */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--branco);
+      border: 1px solid #dcdcd2;
+      border-radius: 8px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    /* BARRA DE AÇÕES (OCULTA NA IMPRESSÃO) */
+    .acoes-topo {
+      max-width: 960px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .acoes-direita {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-acao {
+      background: var(--verde);
+      color: var(--branco);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-acao:hover {
+      background: var(--terracota);
+    }
+
+    .btn-secundario {
+      background: var(--branco);
+      color: var(--verde);
+      border: 1px solid var(--verde);
+    }
+
+    .btn-secundario:hover {
+      background: var(--verde-claro);
+      color: var(--verde);
+    }
+
+    .btn-limpar {
+      background: var(--branco);
+      color: var(--terracota);
+      border: 1px solid var(--terracota);
+    }
+
+    .btn-limpar:hover {
+      background: var(--terracota);
+      color: var(--branco);
+    }
+
+    /* BARRA DE PROGRESSO INTERATIVA (OCULTA NA IMPRESSÃO) */
+    .progresso-box {
+      background: var(--verde-claro);
+      border: 1px solid #cdd8ce;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .progresso-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--verde);
+    }
+
+    .progresso-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .progresso-dica {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--texto);
+    }
+
+    .barra-fundo {
+      width: 100%;
+      height: 10px;
+      background: #d5dfd7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .barra-preenchimento {
+      height: 100%;
+      width: 0%;
+      background: var(--verde);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* CABEÇALHO INSTITUCIONAL */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 3px solid var(--verde);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-area img {
+      height: 70px;
+      width: auto;
+    }
+
+    .escola-info h1 {
+      font-size: 1.25rem;
+      color: var(--verde);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .escola-info p {
+      font-size: 0.85rem;
+      color: var(--texto);
+      margin-bottom: 2px;
+    }
+
+    .contatos-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--verde);
+    }
+
+    .contato-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contato-item .icon {
+      color: var(--terracota);
+    }
+
+    .contatos-header a {
+      color: var(--terracota);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* TÍTULO PRINCIPAL */
+    .titulo-lista {
+      background: var(--verde);
+      color: var(--branco);
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--terracota);
+    }
+
+    .titulo-lista h2 {
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .titulo-lista span {
+      font-size: 0.9rem;
+      color: var(--salmao);
+      font-weight: 700;
+    }
+
+    /* GRID DAS DUAS COLUNAS */
+    .grid-materiais {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .bloco {
+      border: 1px solid #d5d5ca;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--branco);
+    }
+
+    .bloco-header {
+      background: var(--verde-claro);
+      color: var(--verde);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--verde);
+    }
+
+    .bloco-header.entrega {
+      background: #fdf6f3;
+      color: var(--terracota);
+      border-bottom-color: var(--terracota);
+    }
+
+    .bloco-body {
+      padding: 14px 16px;
+    }
+
+    .subtitulo-grupo {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracota);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 12px 0 6px 0;
+      border-bottom: 1px dashed #d5d5ca;
+      padding-bottom: 3px;
+    }
+
+    .subtitulo-grupo:first-child {
+      margin-top: 0;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      border-bottom: 1px dotted #ecece4;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .item-label {
+      font-size: 0.88rem;
+      color: #26332f;
+      padding: 5px 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+      user-select: none;
+    }
+
+    .item-label:hover {
+      background: #f8f7f2;
+    }
+
+    .item-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--verde);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-label.comprado .item-texto {
+      text-decoration: line-through;
+      color: #8a9792;
+    }
+
+    .obs-reposicao {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: var(--creme);
+      border-left: 3px solid var(--terracota);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--verde);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .obs-reposicao .icon {
+      color: var(--terracota);
+      margin-top: 1px;
+    }
+
+    /* HORÁRIOS E INFORMAÇÕES IMPORTANTES */
+    .info-section {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--creme);
+      border: 1px solid #d5d5ca;
+      border-top: 4px solid var(--verde);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .info-card.alertas {
+      border-top-color: var(--terracota);
+    }
+
+    .info-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: var(--verde);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-card.alertas h3 {
+      color: var(--terracota);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--texto);
+    }
+
+    .info-card ul li {
+      margin-bottom: 5px;
+    }
+
+    .info-card strong {
+      color: var(--verde);
+    }
+
+    .pedagogica-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--branco);
+      border-left: 3px solid var(--verde);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--texto);
+      line-height: 1.45;
+    }
+
+    .pedagogica-box a {
+      color: var(--terracota);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* RODAPÉ */
+    footer {
+      border-top: 2px solid #dcdcd2;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--texto);
+      line-height: 1.55;
+    }
+
+    footer a {
+      color: var(--verde);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* IMPRESSÃO */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .acoes-topo,
+      .progresso-box {
+        display: none;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 6mm 8mm;
+        max-width: 100%;
+      }
+
+      .item-label {
+        padding: 3px 0;
+      }
+    }
+
+    @media (max-width: 780px) {
+      header,
+      .grid-materiais,
+      .info-section {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .contatos-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="acoes-topo">
+    <a href="index.html" class="btn-acao btn-secundario">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Voltar ao Portal</span>
+    </a>
+
+    <div class="acoes-direita">
+      <button type="button" class="btn-acao btn-limpar" onclick="limparChecklist()">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Limpar marcações</span>
+      </button>
+
+      <button type="button" class="btn-acao" onclick="window.print()">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Imprimir / Salvar PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <header>
+      <div class="logo-area">
+        <img src="logo-eensa.png" alt="Brasão EENSA">
+        <div class="escola-info">
+          <h1>ESCOLA ESTADUAL NOSSA SENHORA APARECIDA</h1>
+          <p><strong>Ensino Fundamental – Anos Finais em Tempo Integral</strong></p>
+          <p>Rua José Osires Baglioli, 150 · Curitiba/PR · CEP 81820-290</p>
+        </div>
+      </div>
+
+      <div class="contatos-header">
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Site: <a href="https://www.eensa.com.br" target="_blank" rel="noopener noreferrer">www.eensa.com.br</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Secretaria: (41) 3346-6711 | Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a></span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>ctansaparecida@escola.pr.gov.br</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="titulo-lista">
+      <h2>LISTA DE MATERIAL ESCOLAR 2027 — 7º, 8º e 9º ANOS</h2>
+      <span>Início das aulas: 04/02/2027 · Manter todos os itens identificados com o nome completo do estudante</span>
+    </div>
+
+    <!-- BARRA DE PROGRESSO (SALVA NO DISPOSITIVO) -->
+    <div class="progresso-box">
+      <div class="progresso-topo">
+        <span class="progresso-label">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span id="texto-progresso">Progresso das compras: 0 de 0 itens marcados (0%)</span>
+        </span>
+        <span class="progresso-dica">Toque nos itens para marcar — suas marcações ficam salvas neste aparelho.</span>
+      </div>
+      <div class="barra-fundo">
+        <div class="barra-preenchimento" id="barra-progresso"></div>
+      </div>
+    </div>
+
+    <div class="grid-materiais">
+
+      <!-- COLUNA 1: USO INDIVIDUAL -->
+      <div class="bloco">
+        <div class="bloco-header">1. Itens de Uso Individual (Mochila)</div>
+        <div class="bloco-body">
+
+          <div class="subtitulo-grupo">Cadernos</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="cad-univ"><span class="item-texto"><strong>02</strong> Cadernos universitários de 10 matérias (200 fls) <strong>OU 19</strong> cadernos grandes de 96 fls</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="cad-mat"><span class="item-texto"><strong>02</strong> Cadernos quadriculados grandes — <em>Matemática</em></span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="cad-des"><span class="item-texto"><strong>01</strong> Caderno de desenho grande com 96 fls</span></label></li>
+          </ul>
+
+          <div class="subtitulo-grupo">Estojo e Materiais Diários</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="est-canetas"><span class="item-texto"><strong>01</strong> Caneta azul e <strong>01</strong> caneta preta</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-lapis"><span class="item-texto"><strong>02</strong> Lápis pretos</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-borracha"><span class="item-texto"><strong>02</strong> Borrachas</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-regua"><span class="item-texto"><strong>01</strong> Régua de 30 cm</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-tesoura"><span class="item-texto"><strong>01</strong> Tesoura sem ponta</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-cola"><span class="item-texto"><strong>02</strong> Tubos de cola</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-lapiscor"><span class="item-texto"><strong>01</strong> Caixa de lápis de cor (12 unidades)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="est-canetinha"><span class="item-texto"><strong>01</strong> Jogo de canetinha hidrocor ponta grossa (6 unid.)</span></label></li>
+          </ul>
+
+          <div class="subtitulo-grupo">Armário Escolar</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="arm-cadeado"><span class="item-texto"><strong>01</strong> Cadeado para uso do armário escolar</span></label></li>
+          </ul>
+
+          <div class="obs-reposicao">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Os materiais de uso individual devem ser repostos sempre que necessário durante o ano letivo.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA 2: ENTREGA À EQUIPE PEDAGÓGICA -->
+      <div class="bloco">
+        <div class="bloco-header entrega">2. Itens para Entrega à Equipe Pedagógica</div>
+        <div class="bloco-body">
+          <div class="subtitulo-grupo">Papéis e Cartolinas</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="ent-sulfite"><span class="item-texto"><strong>100</strong> Folhas de papel sulfite colorido</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-almaco-p"><span class="item-texto"><strong>50</strong> Folhas de papel almaço pautado</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-almaco-q"><span class="item-texto"><strong>20</strong> Folhas de papel almaço quadriculado</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-cartolina"><span class="item-texto"><strong>10</strong> Cartolinas brancas</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-seda"><span class="item-texto"><strong>05</strong> Folhas de papel seda (cores diversas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-crepom"><span class="item-texto"><strong>03</strong> Folhas de papel crepom (coloridas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-laminado"><span class="item-texto"><strong>03</strong> Folhas de papel laminado</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-celofane"><span class="item-texto"><strong>02</strong> Folhas de papel celofane</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-bloco"><span class="item-texto"><strong>01</strong> Bloco criativo paper liso com 32 folhas</span></label></li>
+          </ul>
+
+          <div class="subtitulo-grupo">Artes, Texturas e Acabamento</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="ent-eva"><span class="item-texto"><strong>03</strong> Folhas de E.V.A. (cores diversas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-tnt"><span class="item-texto"><strong>02</strong> Metros de TNT colorido (cores diversas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-guache"><span class="item-texto"><strong>02</strong> Potes de tinta guache 250 ml (cores diversas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-glitter"><span class="item-texto"><strong>02</strong> Glitters (cores diversas)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-lapiscor"><span class="item-texto"><strong>01</strong> Caixa de lápis de cor (12 unidades)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-fitilho"><span class="item-texto"><strong>01</strong> Unidade de fitilho</span></label></li>
+          </ul>
+
+          <div class="subtitulo-grupo">Fitas Adesivas</div>
+          <ul class="checklist">
+            <li><label class="item-label"><input type="checkbox" data-id="ent-crepe"><span class="item-texto"><strong>05</strong> Fitas crepe (18 mm x 50 m)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-durex"><span class="item-texto"><strong>05</strong> Fitas adesivas largas 5 cm (durex)</span></label></li>
+            <li><label class="item-label"><input type="checkbox" data-id="ent-duplaface"><span class="item-texto"><strong>02</strong> Fitas dupla face</span></label></li>
+          </ul>
+
+          <div class="obs-reposicao">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Entregar este material diretamente à Equipe Pedagógica no 1º dia de aula (04/02/2027).</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HORÁRIOS E ORIENTAÇÕES IMPORTANTES -->
+    <div class="info-section">
+      <div class="info-card">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Horários e Calendário 2027</span>
+        </h3>
+        <ul>
+          <li><strong>Início das aulas:</strong> <strong>04/02/2027</strong> (término: 22/12/2027).</li>
+          <li><strong>Horário das aulas:</strong> <strong>07h25 às 11h50</strong> e <strong>12h55 às 16h30</strong>.</li>
+          <li><strong>Entrada:</strong> portão abre às <strong>7h15</strong> e fecha às <strong>7h35</strong>.</li>
+          <li><strong>Saída:</strong> portão abre às <strong>16h30</strong> e fecha às <strong>16h40</strong> (tolerância máxima).</li>
+          <li><strong>Atrasos não são permitidos:</strong> entrada em sala apenas com atestado ou declaração médica.</li>
+        </ul>
+
+        <div class="pedagogica-box">
+          <strong>Equipe Pedagógica (Atendimento aos Pais):</strong><br>
+          Horário: <strong>8h às 11h30</strong> e das <strong>13h às 16h</strong><br>
+          Fone e WhatsApp: <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a>
+        </div>
+      </div>
+
+      <div class="info-card alertas">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Informações Importantes</span>
+        </h3>
+        <ul>
+          <li><strong>Identificação:</strong> todos os materiais devem conter o <strong>nome completo do aluno</strong> escrito com caneta permanente.</li>
+          <li><strong>Corretivo líquido:</strong> é <strong>proibido</strong> o uso de corretivo líquido.</li>
+          <li><strong>Uniforme escolar:</strong> uso obrigatório desde o <strong>primeiro dia de aula</strong>.</li>
+          <li><strong>Calçado seguro:</strong> obrigatório vir de <strong>tênis</strong> todos os dias letivos (não é permitido chinelo, sandália ou pantufa).</li>
+          <li><strong>Celular proibido:</strong> o uso nas dependências do colégio <strong>NÃO é permitido</strong> (Instrução Normativa Conjunta Nº 003/2024 DPGE/SEED).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Escola Estadual Nossa Senhora Aparecida</strong> · Curitiba/PR<br>
+      Site Oficial: <a href="https://www.eensa.com.br" target="_blank" rel="noopener noreferrer">www.eensa.com.br</a> &nbsp;|&nbsp;
+      Secretaria: (41) 3346-6711 · Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a><br>
+      Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a> · Atendimento aos pais: 8h às 11h30 e 13h às 16h
+    </footer>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'eensa_lista_material_2027_7a9ano';
+    const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+    const textoProgresso = document.getElementById('texto-progresso');
+    const barraProgresso = document.getElementById('barra-progresso');
+
+    function carregarEstado() {
+      let salvos = {};
+      try {
+        salvos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        salvos = {};
+      }
+
+      checkboxes.forEach(cb => {
+        const id = cb.getAttribute('data-id');
+        cb.checked = Boolean(salvos[id]);
+        atualizarEstiloItem(cb);
+      });
+
+      atualizarProgresso();
+    }
+
+    function salvarEstado() {
+      const estado = {};
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          estado[cb.getAttribute('data-id')] = true;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      } catch (e) {}
+    }
+
+    function atualizarEstiloItem(cb) {
+      const label = cb.closest('.item-label');
+      if (cb.checked) {
+        label.classList.add('comprado');
+      } else {
+        label.classList.remove('comprado');
+      }
+    }
+
+    function atualizarProgresso() {
+      const total = checkboxes.length;
+      const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const percentual = total > 0 ? Math.round((marcados / total) * 100) : 0;
+
+      textoProgresso.textContent = `Progresso das compras: ${marcados} de ${total} itens marcados (${percentual}%)`;
+      barraProgresso.style.width = `${percentual}%`;
+    }
+
+    function limparChecklist() {
+      if (confirm('Deseja desmarcar todos os itens da lista de material?')) {
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          atualizarEstiloItem(cb);
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        atualizarProgresso();
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        atualizarEstiloItem(cb);
+        salvarEstado();
+        atualizarProgresso();
+      });
+    });
+
+    carregarEstado();
+  </script>
+
+</body>
+</html>
