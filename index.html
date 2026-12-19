@@ -3,12 +3,15 @@
 <!-- 
   ARQUIVO: index.html 
   LOCAL: Página principal do site (www.eensa.com.br)
-  MODIFICADO EM: 19 de Dezembro de 2026, às 20:10
+  VERSÃO: 1.0
+  DESENVOLVIDO POR: Claudinei Lopes
+  MODIFICADO EM: 19/12/2026 às 20h22
   
   LOG DE EVOLUÇÃO DO PROJETO:
-  - [19/12/2026 20:10] Adicionado bloco de destaque no Portal do Aluno com informações essenciais de 2027: início das aulas (04/02/2027), horário corrido (7h25 às 16h30), tolerância de portões, atendimento no início das aulas (7h30 às 11h30 e 13h às 16h30) e expectativa de fornecimento do uniforme escolar pelo Governo Estadual.
-  - [19/12/2026 19:57] Consolidada a versão final sem emojis com ícones de linha SVG e grade simétrica 3x2 no Portal do Aluno, integrando as listas de material 2027 (6º ano e 7º ao 9º ano).
-  - [18/12/2026 09:59] Inserido aviso de recesso da secretaria (21/12/2026 a 01/01/2027) no topo do site e na caixa de contato.
+  - [v1.0 - 19/12/2026 20:22] Alterado título para "Horário das Aulas Ensino Integral" com nova tolerância de entrada (7h15 às 7h30); inserido endereço completo com Bairro Xaxim e CEP 81820-090, mapa interativo do Google Maps na seção de contato e rodapé com autoria, versão e data/hora da última atualização.
+  - [19/12/2026 20:10] Adicionado bloco de destaque no Portal do Aluno com informações essenciais de 2027.
+  - [19/12/2026 19:57] Consolidada a versão sem emojis com ícones de linha SVG e grade simétrica 3x2 no Portal do Aluno.
+  - [18/12/2026 09:59] Inserido aviso de recesso da secretaria (21/12/2026 a 01/01/2027).
 -->
 <head>
   <meta charset="UTF-8">
@@ -467,6 +470,7 @@
       font-weight: 700;
     }
 
+    /* CONTATO E MAPA */
     .contact {
       background: var(--salmao);
     }
@@ -474,47 +478,78 @@
     .contact p {
       color: #3e3c35;
     }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
     
     .contact-info-box {
       background: var(--branco);
-      padding: 22px;
+      padding: 24px;
       border-radius: 6px;
-      margin-top: 20px;
-      max-width: 620px;
       color: var(--verde);
       font-weight: 600;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 11px;
+      box-shadow: 0 4px 14px rgba(24, 61, 56, 0.08);
     }
 
     .contato-linha {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      line-height: 1.45;
     }
 
     .contato-linha .icon {
       color: var(--terracota);
+      margin-top: 2px;
     }
 
     .recesso-destaque {
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 13px 15px;
       background: #fdf6f3;
       border-left: 4px solid var(--terracota);
       border-radius: 4px;
       color: #7c351e;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       line-height: 1.5;
       font-weight: 500;
+    }
+
+    .mapa-box {
+      background: var(--branco);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 320px;
+      box-shadow: 0 4px 14px rgba(24, 61, 56, 0.08);
+      border: 4px solid var(--branco);
+    }
+
+    .mapa-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    .contact-acoes {
+      margin-top: 22px;
     }
 
     footer {
       background: var(--verde);
       color: var(--branco);
-      padding: 32px 0;
+      padding: 32px 0 24px 0;
     }
 
     .footer-content {
@@ -527,6 +562,24 @@
 
     .footer-caption {
       color: #d3e0d8;
+    }
+
+    .footer-meta {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #b8ccc1;
+    }
+
+    .footer-meta strong {
+      color: var(--salmao);
+      font-weight: 600;
     }
     
     .rodape-botoes {
@@ -632,11 +685,16 @@
       .botoes-grid-breve {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 800px) {
       .header-content,
-      .footer-content {
+      .footer-content,
+      .footer-meta {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -865,8 +923,8 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
               <div>
-                <h4>Horário Corrido e Tolerância</h4>
-                <p>Aulas em período corrido das <strong>7h25 às 16h30</strong>. Portão de entrada abre às <strong>7h15</strong> e fecha às <strong>7h35</strong>. Saída às <strong>16h30</strong> com tolerância máxima até <strong>16h40</strong>.</p>
+                <h4>Horário das Aulas Ensino Integral</h4>
+                <p>Entrada dos estudantes às <strong>7h25</strong> e saída às <strong>16h30</strong>.<br><strong>Tolerância:</strong> portão de entrada abre às <strong>7h15</strong> e fecha às <strong>7h30</strong>. Saída às <strong>16h30</strong> com tolerância máxima até <strong>16h40</strong>.</p>
               </div>
             </div>
 
@@ -1039,82 +1097,102 @@
         <p>
           Tem dúvidas sobre o Ensino Fundamental – Anos Finais em Tempo Integral? Entre em contato com a secretaria ou com a equipe escolar pelos canais oficiais da unidade para receber informações completas.
         </p>
-        
-        <div class="contact-info-box">
-          <div class="contato-linha">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span>Rua José Osires Baglioli, 150 · Curitiba/PR</span>
+
+        <div class="contact-grid">
+          <div class="contact-info-box">
+            <div class="contato-linha">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Rua José Osires Baglioli, 150 · Bairro Xaxim · Curitiba/PR · CEP 81820-090</span>
+            </div>
+
+            <div class="contato-linha">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Secretaria: (41) 3346-6711</span>
+            </div>
+
+            <div class="contato-linha">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp Secretaria: (41) 97401-3657</span>
+            </div>
+
+            <div class="contato-linha">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Equipe Pedagógica (Fone/Whats): (41) 3268-4281</span>
+            </div>
+
+            <div class="recesso-destaque">
+              <strong>Recesso da Secretaria:</strong> De 21/12/2026 a 01/01/2027 a secretaria estará em recesso.<br>
+              <strong>Atendimento a partir de 04/01/2027:</strong> das 8h às 12h e das 13h às 16h.<br>
+              <strong>A partir do início das aulas (04/02/2027):</strong> das 7h30 às 11h30 e das 13h às 16h30.
+            </div>
           </div>
 
-          <div class="contato-linha">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span>Secretaria: (41) 3346-6711</span>
-          </div>
-
-          <div class="contato-linha">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>WhatsApp Secretaria: (41) 97401-3657</span>
-          </div>
-
-          <div class="contato-linha">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Equipe Pedagógica (Fone/Whats): (41) 3268-4281</span>
-          </div>
-
-          <div class="recesso-destaque">
-            <strong>Recesso da Secretaria:</strong> De 21/12/2026 a 01/01/2027 a secretaria estará em recesso.<br>
-            <strong>Atendimento a partir de 04/01/2027:</strong> das 8h às 12h e das 13h às 16h.<br>
-            <strong>A partir do início das aulas (04/02/2027):</strong> das 7h30 às 11h30 e das 13h às 16h30.
+          <div class="mapa-box">
+            <iframe
+              title="Localização da Escola Estadual Nossa Senhora Aparecida"
+              src="https://maps.google.com/maps?q=Rua%20Jos%C3%A9%20Osires%20Baglioli,%20150,%20Xaxim,%20Curitiba,%20PR,%2081820-090&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
           </div>
         </div>
-        <br>
 
-        <a class="button" href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>Chamar no WhatsApp</span>
-        </a>
+        <div class="contact-acoes">
+          <a class="button" href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <div class="container footer-content">
-      <div>
-        <strong>Escola Estadual Nossa Senhora Aparecida</strong><br>
-        <span class="footer-caption">Ensino Fundamental – Anos Finais - Ensino Tempo Integral</span>
-      </div>
-      
-      <div class="rodape-botoes">
-        <button class="btn-restrito" onclick="abrirModal('professores')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Área do Professor</span>
-        </button>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <strong>Escola Estadual Nossa Senhora Aparecida</strong><br>
+          <span class="footer-caption">Ensino Fundamental – Anos Finais - Ensino Tempo Integral</span>
+        </div>
+        
+        <div class="rodape-botoes">
+          <button class="btn-restrito" onclick="abrirModal('professores')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Área do Professor</span>
+          </button>
 
-        <button class="btn-restrito" onclick="abrirModal('secretaria')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Área da Secretaria</span>
-        </button>
+          <button class="btn-restrito" onclick="abrirModal('secretaria')">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Área da Secretaria</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>Desenvolvido por <strong>Claudinei Lopes</strong> · Versão <strong>1.0</strong></span>
+        <span>Última atualização: 19/12/2026 às 20h22</span>
       </div>
     </div>
   </footer>
