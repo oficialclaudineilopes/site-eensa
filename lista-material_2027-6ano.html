@@ -3,11 +3,11 @@
 <!-- 
   ARQUIVO: lista-material_2027-6ano.html 
   LOCAL: Raiz do site (www.eensa.com.br/lista-material_2027-6ano.html)
-  MODIFICADO EM: 19 de Dezembro de 2026, às 19:50
+  MODIFICADO EM: 19 de Dezembro de 2026, às 20:12
   
   LOG DE EVOLUÇÃO:
+  - [19/12/2026 20:12] Reorganizados os contatos do cabeçalho em grade 2x2 alinhada; atualizado o horário das aulas para período corrido (7h25 às 16h30), incluído o horário de atendimento no início das aulas (7h30 às 11h30 e 13h às 16h30) e atualizada a orientação sobre a expectativa de fornecimento do uniforme escolar pelo Governo Estadual.
   - [19/12/2026 19:50] Removidos todos os emojis e substituídos por ícones de linha SVG profissionais, mantendo o checklist interativo com localStorage e o modo de impressão limpo.
-  - [19/12/2026 19:08] Implementado checklist interativo com salvamento automático via localStorage, barra de progresso de compras e botão para limpar marcações.
   - [19/12/2026 19:02] Inserida a data oficial de início das aulas (04/02/2027) e término (22/12/2027) conforme o Calendário Escolar 2027 (Resolução N.º 5.118/2026 - GS/SEED).
 -->
 <head>
@@ -176,33 +176,31 @@
       transition: width 0.25s ease;
     }
 
-    /* CABEÇALHO INSTITUCIONAL */
+    /* CABEÇALHO INSTITUCIONAL ENQUADRADO */
     header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
       border-bottom: 3px solid var(--verde);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .logo-area {
       display: flex;
       align-items: center;
       gap: 16px;
+      margin-bottom: 12px;
     }
 
     .logo-area img {
-      height: 70px;
+      height: 66px;
       width: auto;
+      flex-shrink: 0;
     }
 
     .escola-info h1 {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       color: var(--verde);
       line-height: 1.2;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .escola-info p {
@@ -211,26 +209,30 @@
       margin-bottom: 2px;
     }
 
-    .contatos-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
+    .contatos-barra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      background: var(--creme);
+      border: 1px solid #e2e2d8;
+      border-radius: 6px;
+      padding: 10px 14px;
       font-size: 0.82rem;
       color: var(--verde);
     }
 
     .contato-item {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      line-height: 1.35;
     }
 
     .contato-item .icon {
       color: var(--terracota);
     }
 
-    .contatos-header a {
+    .contato-item a {
       color: var(--terracota);
       font-weight: 700;
       text-decoration: none;
@@ -476,16 +478,14 @@
     }
 
     @media (max-width: 780px) {
-      header,
+      .contatos-barra,
       .grid-materiais,
       .info-section {
         grid-template-columns: 1fr;
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
       }
 
-      .contatos-header {
+      .logo-area {
+        flex-direction: column;
         align-items: flex-start;
       }
     }
@@ -534,7 +534,7 @@
         </div>
       </div>
 
-      <div class="contatos-header">
+      <div class="contatos-barra">
         <div class="contato-item">
           <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -546,9 +546,17 @@
 
         <div class="contato-item">
           <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>E-mail: ctansaparecida@escola.pr.gov.br</span>
+        </div>
+
+        <div class="contato-item">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
-          <span>Secretaria: (41) 3346-6711 | Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a></span>
+          <span>Secretaria: (41) 3346-6711 · Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a></span>
         </div>
 
         <div class="contato-item">
@@ -559,14 +567,6 @@
             <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
           </svg>
           <span>Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a></span>
-        </div>
-
-        <div class="contato-item">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          <span>ctansaparecida@escola.pr.gov.br</span>
         </div>
       </div>
     </header>
@@ -709,13 +709,124 @@
         </h3>
         <ul>
           <li><strong>Início das aulas:</strong> <strong>04/02/2027</strong> (término: 22/12/2027).</li>
-          <li><strong>Horário das aulas:</strong> <strong>07h25 às 11h50</strong> e <strong>12h55 às 16h30</strong>.</li>
+          <li><strong>Horário das aulas (corrido):</strong> das <strong>7h25 às 16h30</strong>.</li>
           <li><strong>Entrada:</strong> portão abre às <strong>7h15</strong> e fecha às <strong>7h35</strong>.</li>
           <li><strong>Saída:</strong> portão abre às <strong>16h30</strong> e fecha às <strong>16h40</strong> (tolerância máxima).</li>
           <li><strong>Atrasos não são permitidos:</strong> entrada em sala apenas com atestado ou declaração médica.</li>
         </ul>
 
         <div class="pedagogica-box">
-          <strong>Equipe Pedagógica (Atendimento aos Pais):</strong><br>
-          Horário: <strong>8h às 11h30</strong> e das <strong>13h às 16h</strong><br>
-          Fone e WhatsApp: <a href="https://wa.me/554132684281" target="_
+          <strong>Atendimento no Início das Aulas:</strong> <strong>7h30 às 11h30</strong> e das <strong>13h às 16h30</strong>.<br>
+          <strong>Equipe Pedagógica (Atendimento aos Pais):</strong> 8h às 11h30 e 13h às 16h<br>
+          Fone e WhatsApp: <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a>
+        </div>
+      </div>
+
+      <div class="info-card alertas">
+        <h3>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Informações Importantes</span>
+        </h3>
+        <ul>
+          <li><strong>Identificação:</strong> todos os materiais devem conter o <strong>nome completo do aluno</strong> escrito com caneta permanente.</li>
+          <li><strong>Corretivo líquido:</strong> é <strong>proibido</strong> o uso de corretivo líquido.</li>
+          <li><strong>Uniforme escolar:</strong> há a <strong>expectativa de fornecimento do uniforme escolar pelo Governo Estadual</strong>.</li>
+          <li><strong>Calçado seguro:</strong> obrigatório vir de <strong>tênis</strong> todos os dias letivos (não é permitido chinelo, sandália ou pantufa).</li>
+          <li><strong>Celular proibido:</strong> o uso nas dependências do colégio <strong>NÃO é permitido</strong> (Instrução Normativa Conjunta Nº 003/2024 DPGE/SEED).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <strong>Escola Estadual Nossa Senhora Aparecida</strong> · Curitiba/PR<br>
+      Site Oficial: <a href="https://www.eensa.com.br" target="_blank" rel="noopener noreferrer">www.eensa.com.br</a> &nbsp;|&nbsp;
+      Secretaria: (41) 3346-6711 · Whats: <a href="https://wa.me/5541974013657" target="_blank" rel="noopener noreferrer">(41) 97401-3657</a><br>
+      Equipe Pedagógica (Fone/Whats): <a href="https://wa.me/554132684281" target="_blank" rel="noopener noreferrer">(41) 3268-4281</a> · Atendimento no início das aulas: 7h30 às 11h30 e 13h às 16h30
+    </footer>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'eensa_lista_material_2027_6ano';
+    const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+    const textoProgresso = document.getElementById('texto-progresso');
+    const barraProgresso = document.getElementById('barra-progresso');
+
+    function carregarEstado() {
+      let salvos = {};
+      try {
+        salvos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        salvos = {};
+      }
+
+      checkboxes.forEach(cb => {
+        const id = cb.getAttribute('data-id');
+        cb.checked = Boolean(salvos[id]);
+        atualizarEstiloItem(cb);
+      });
+
+      atualizarProgresso();
+    }
+
+    function salvarEstado() {
+      const estado = {};
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          estado[cb.getAttribute('data-id')] = true;
+        }
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      } catch (e) {}
+    }
+
+    function atualizarEstiloItem(cb) {
+      const label = cb.closest('.item-label');
+      if (cb.checked) {
+        label.classList.add('comprado');
+      } else {
+        label.classList.remove('comprado');
+      }
+    }
+
+    function atualizarProgresso() {
+      const total = checkboxes.length;
+      const marcados = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const percentual = total > 0 ? Math.round((marcados / total) * 100) : 0;
+
+      textoProgresso.textContent = `Progresso das compras: ${marcados} de ${total} itens marcados (${percentual}%)`;
+      barraProgresso.style.width = `${percentual}%`;
+    }
+
+    function limparChecklist() {
+      if (confirm('Deseja desmarcar todos os itens da lista de material?')) {
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          atualizarEstiloItem(cb);
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        atualizarProgresso();
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        atualizarEstiloItem(cb);
+        salvarEstado();
+        atualizarProgresso();
+      });
+    });
+
+    carregarEstado();
+  </script>
+
+</body>
+</html>
